@@ -36,7 +36,9 @@ fachwerk-mcp was being rebuilt when this was made. Check tool names, the refusal
 
 ## Rebuild
 
-Needs Chromium, Node 22 or newer (global `WebSocket`), Python 3.13 with `kokoro-onnx` and `imageio-ffmpeg` in a venv.
+Short form: `./setup.sh` once (venv, model files, sha256 check), then `./build.sh` (about 6 minutes). `VOICE` and `SPEED` can be set, for example `SPEED=0.95 ./build.sh`.
+
+Needs Chromium, Node 22 or newer (global `WebSocket`), Python 3.13 with `kokoro-onnx` and `imageio-ffmpeg` in a venv. The long form:
 
 ```sh
 python3 -m venv venv
@@ -54,6 +56,15 @@ venv/bin/python make_video.py frames explainer          # out/explainer.mp4 and 
 ```
 
 The timeline is computed from the length of the spoken segments plus the gaps and holds in `build_scene.py`. Change a sentence in `tts_segments.py` and the scenes follow.
+
+## Update checklist (new numbers, new tool names, new sentences)
+
+1. **Numbers:** the bars and their labels are in `scene.tpl.html` (`chartScene`, the `.val` texts in the chart markup, the fine print in `#print`). Update the sentences about them in `tts_segments.py` (`a2`, `a3`) and in `CAPTIONS`.
+2. **Terminal text:** `CALL`, `CALL_FIXED_OLD` and `REFUSE` in `scene.tpl.html`. Compare with the current tool signature (`code_replace_in_files`) and with `src/fachwerk_mcp/code/regex_edit.py` of fachwerk-mcp.
+3. **Sentences:** every spoken sentence is in `tts_segments.py`; the caption of the same segment is in `CAPTIONS` (written readable, for example "fachwerk-mcp" where the voice says "fachwerk M C P"). Keep both in step.
+4. **Pauses and order:** `GAPS` and `ORDER` in `build_scene.py`. A new segment needs an entry in `SEGMENTS`, in `ORDER` and a scene that uses its time `T.<name>`.
+5. **Rebuild** with `./build.sh`, look at single frames (`node render.mjs <seconds> 24 preview 1.7,5.1` renders only the listed times), listen to the audio.
+6. **Update the table** "What is real and what is not" above.
 
 ## Notes
 
