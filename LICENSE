@@ -1,0 +1,24 @@
+Copyright (c) 2026 Manfred Kaiser. All rights reserved.
+
+This repository contains a video, its soundtrack, its images, and the files used to make them (scripts, scene,
+narration, numbers, audio files). The video is the work of Manfred Kaiser, who owns all rights in it.
+
+NO LICENSE IS GRANTED, expressly or by implication, to any person. Without the prior written permission of
+the copyright holder you may not copy, reproduce, distribute, publish, upload, stream, rent, modify, adapt,
+translate, remix, or create derivative works from the video, the audio, the images or the other files of this
+repository, in whole or in part, in any medium or format. This includes the use of any of it to train, fine-tune
+or evaluate machine-learning models, and the use of any of it in advertising, in products or in other videos.
+
+What is allowed without permission:
+1. Looking at the repository and the video on GitHub, and what the Terms of Service of GitHub allow for a public
+   repository (viewing and forking on GitHub).
+2. Linking to this repository, to its releases and to the video, without copying it.
+
+Third-party material in this repository is not covered by this licence and stays under its own terms. It is
+listed in the file NOTICE. In particular, the fachwerk-mcp icon (assets/icon.svg) is part of fachwerk-mcp and
+stays under the MIT licence of that project.
+
+The files are provided "as is", without warranty of any kind. The copyright holder is not liable for any damage
+that results from their use.
+
+Requests for permission: contact the copyright holder through the GitHub profile manfred-kaiser.

@@ -5,49 +5,8 @@
 <title>fachwerk-mcp explainer</title>
 <style>
 :root{--bs-body-bg:#fff;--bs-primary:#1b3a6e;--bs-danger:#c4413c;--bs-success:#26774b;}
-.card-img,.card-img-top,.card-img-bottom{width:100%}
-.card-img,.card-img-bottom{border-bottom-right-radius:var(--bs-card-inner-border-radius);border-bottom-left-radius:var(--bs-card-inner-border-radius)}
-@media(min-width: 576px){.card-group>.card:not(:last-child)>.card-img-bottom,.card-group>.card:not(:last-child)>.card-footer{border-bottom-right-radius:0}.card-group>.card:not(:first-child)>.card-img-bottom,.card-group>.card:not(:first-child)>.card-footer{border-bottom-left-radius:0}}
-.bs-tooltip-bottom .tooltip-arrow,.bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow{top:calc(-1*var(--bs-tooltip-arrow-height))}
-.bs-tooltip-bottom .tooltip-arrow::before,.bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before{bottom:-1px;border-width:0 calc(var(--bs-tooltip-arrow-width)*.5) var(--bs-tooltip-arrow-height);border-bottom-color:var(--bs-tooltip-bg)}
-.bs-popover-bottom>.popover-arrow,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow{top:calc(-1*(var(--bs-popover-arrow-height)) - var(--bs-popover-border-width))}
-.bs-popover-bottom>.popover-arrow::before,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::before,.bs-popover-bottom>.popover-arrow::after,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::after{border-width:0 calc(var(--bs-popover-arrow-width)*.5) var(--bs-popover-arrow-height)}
-.bs-popover-bottom>.popover-arrow::before,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::before{top:0;border-bottom-color:var(--bs-popover-arrow-border)}
-.bs-popover-bottom>.popover-arrow::after,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::after{top:var(--bs-popover-border-width);border-bottom-color:var(--bs-popover-bg)}
-.bs-popover-bottom .popover-header::before,.bs-popover-auto[data-popper-placement^=bottom] .popover-header::before{position:absolute;top:0;left:50%;display:block;width:var(--bs-popover-arrow-width);margin-left:calc(-0.5*var(--bs-popover-arrow-width));content:"";border-bottom:var(--bs-popover-border-width) solid var(--bs-popover-header-bg)}
-@media(max-width: 575.98px){.offcanvas-sm.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
-@media(max-width: 767.98px){.offcanvas-md.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
-@media(max-width: 991.98px){.offcanvas-lg.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
-@media(max-width: 1199.98px){.offcanvas-xl.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
-@media(max-width: 1399.98px){.offcanvas-xxl.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
-.offcanvas.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}
-.fixed-bottom{position:fixed;right:0;bottom:0;left:0;z-index:1030}
-.sticky-bottom{position:sticky;bottom:0;z-index:1020}
-@media(min-width: 576px){.sticky-sm-bottom{position:sticky;bottom:0;z-index:1020}}
-@media(min-width: 768px){.sticky-md-bottom{position:sticky;bottom:0;z-index:1020}}
-@media(min-width: 992px){.sticky-lg-bottom{position:sticky;bottom:0;z-index:1020}}
-@media(min-width: 1200px){.sticky-xl-bottom{position:sticky;bottom:0;z-index:1020}}
-@media(min-width: 1400px){.sticky-xxl-bottom{position:sticky;bottom:0;z-index:1020}}
-.align-bottom{vertical-align:bottom !important}
-.align-text-bottom{vertical-align:text-bottom !important}
-.bottom-0{bottom:0 !important}
-.bottom-50{bottom:50% !important}
-.bottom-100{bottom:100% !important}
-.border-bottom{border-bottom:var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important}
-.border-bottom-0{border-bottom:0 !important}
-.rounded-bottom{border-bottom-right-radius:var(--bs-border-radius) !important;border-bottom-left-radius:var(--bs-border-radius) !important}
-.rounded-bottom-0{border-bottom-right-radius:0 !important;border-bottom-left-radius:0 !important}
-.rounded-bottom-1{border-bottom-right-radius:var(--bs-border-radius-sm) !important;border-bottom-left-radius:var(--bs-border-radius-sm) !important}
-.rounded-bottom-2{border-bottom-right-radius:var(--bs-border-radius) !important;border-bottom-left-radius:var(--bs-border-radius) !important}
-.rounded-bottom-3{border-bottom-right-radius:var(--bs-border-radius-lg) !important;border-bottom-left-radius:var(--bs-border-radius-lg) !important}
-.rounded-bottom-4{border-bottom-right-radius:var(--bs-border-radius-xl) !important;border-bottom-left-radius:var(--bs-border-radius-xl) !important}
-.rounded-bottom-5{border-bottom-right-radius:var(--bs-border-radius-xxl) !important;border-bottom-left-radius:var(--bs-border-radius-xxl) !important}
-.rounded-bottom-circle{border-bottom-right-radius:50% !important;border-bottom-left-radius:50% !important}
-.rounded-bottom-pill{border-bottom-right-radius:var(--bs-border-radius-pill) !important;border-bottom-left-radius:var(--bs-border-radius-pill) !important}
-.fa-robot{--fa:""}
 :root{--app-bot-head: var(--bs-body-bg);--app-bot-head-shade: #d9e0ef;--app-bot-body-shade: #d9e0ef;--app-bot-arm: #e3e8f3;--app-bot-arm-shade: #b9c4dc;--app-bot-joint: #b9c4dc;--app-bot-seam: #b9c4dc;--app-bot-ring: #d9e0ef;--app-bot-line: var(--bs-primary);--app-bot-band: var(--bs-primary);--app-bot-pad: var(--bs-primary);--app-bot-pad-in: #3b69b8;--app-bot-visor: #0f2142;--app-bot-eye: #34d3a0;--app-bot-glint: #ffffff;--app-bot-antenna: #2f6fc1;--app-bot-stalk: var(--bs-primary);--app-bot-chest: #f08a24;--app-bot-alert: var(--bs-danger);--app-bot-success: var(--bs-success);--app-bot-shadow: #0b1b36;--app-bot-shadow-opacity: 0.14}
 [data-bs-theme=dark]{--app-bot-head: #e6ebf5;--app-bot-head-shade: #b9c4dc;--app-bot-body-shade: #b9c4dc;--app-bot-arm: #cfd8ea;--app-bot-arm-shade: #9aa9c7;--app-bot-joint: #9aa9c7;--app-bot-seam: #9aa9c7;--app-bot-ring: #b9c4dc;--app-bot-line: #0b1b36;--app-bot-band: #3b69b8;--app-bot-pad: #3b69b8;--app-bot-pad-in: #7aa6e6;--app-bot-visor: #0b1220;--app-bot-eye: #4fe3b0;--app-bot-antenna: #5890d6;--app-bot-stalk: #aab8d4;--app-bot-chest: #f2a23a;--app-bot-alert: var(--bs-danger);--app-bot-success: var(--bs-success);--app-bot-shadow: #000000;--app-bot-shadow-opacity: 0.45}
-assistant-bot{display:inline-block;line-height:0}
 .app-bot{display:block;height:auto;aspect-ratio:1;overflow:visible}
 .app-bot-klein{width:4rem}
 .app-bot-mittel{width:8rem}
@@ -195,20 +154,22 @@ assistant-bot{display:inline-block;line-height:0}
 :root[data-app-assistant-motion=off] .app-bot.bot-state-talk .bot-mouth-t0{opacity:0}
 :root[data-app-assistant-motion=off] .app-bot.bot-state-talk .bot-mouth-t1{opacity:1}
 [data-bs-theme=dark]{--app-bubble-line: var(--app-bot-band)}
-.app-assistant-unit assistant-bot{flex:0 0 auto}
-.app-assistant-unit-bottom{flex-direction:column-reverse}
 .app-bubble-info{--app-bubble-tone: var(--app-bot-antenna)}
 .app-bubble-success{--app-bubble-tone: var(--app-bot-success)}
 .app-bubble-warning{--app-bubble-tone: var(--app-bot-chest)}
 .app-bubble-danger{--app-bubble-tone: var(--app-bot-alert)}
-.app-bubble-tail-top::after,.app-bubble-tail-bottom::after,.app-bubble-tail-start::after,.app-bubble-tail-end::after{content:"";position:absolute;width:14px;height:14px;background:var(--bs-body-bg);border:0 solid var(--app-bubble-line);transform:rotate(45deg)}
-.app-bubble-tail-bottom{--app-bubble-origin: var(--app-unit-center, 4rem) 100%}
-.app-bubble-tail-bottom::after{inset-block-end:calc(-7px - var(--app-bubble-bw));inset-inline-start:calc(var(--app-unit-center, 4rem) - 7px - var(--app-bubble-bw));border-width:0 var(--app-bubble-bw) var(--app-bubble-bw) 0}
 .app-assistant-dot{position:absolute;inset-block-start:-0.25rem;inset-inline-end:-0.25rem;min-width:1rem;height:1rem;padding:0 .25rem;border-radius:.5rem;background:var(--app-bot-chest);color:var(--app-bot-shadow);border:2px solid var(--bs-body-bg);font-size:.625rem;font-weight:700;line-height:.75rem;text-align:center}
 
 html, body { margin: 0; background: #0b1b36; }
-#stage { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
-  background: radial-gradient(circle at 20% 15%, #2c5282 0%, #17315c 45%, #0e2244 100%); }
+#stage { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; background: #0b1b36; }
+#scene { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 20% 15%, #2c5282 0%, #17315c 45%, #0e2244 100%); }
+#title { position: absolute; inset: 0; opacity: 0; z-index: 30; text-align: center; background: radial-gradient(circle at 50% 35%, #2c5282 0%, #12284a 72%); }
+#title svg.icon { position: absolute; left: 540px; top: 70px; width: 200px; height: 200px; transform-origin: 50% 50%; }
+#ttl { position: absolute; left: 0; right: 0; top: 300px; font: 800 92px "Liberation Sans", sans-serif; color: #fff; letter-spacing: 1px; opacity: 0; }
+#tag { position: absolute; left: 0; right: 0; top: 416px; font: 600 31px "Liberation Sans", sans-serif; color: #f6b91d; opacity: 0; }
+#gate { position: absolute; left: 0; right: 0; top: 504px; font: 600 29px/44px "Liberation Sans", sans-serif; color: #d6e2fb; opacity: 0; }
+#gate .gchip { display: inline-block; margin-right: 16px; padding: 3px 18px; border: 4px solid #07142b; border-radius: 999px; background: #68d391; color: #0b2a17; font-weight: 800; font-size: 27px; }
+#clients { position: absolute; left: 0; right: 0; top: 586px; font: 600 27px/40px "Liberation Sans", sans-serif; color: #9fb3d6; opacity: 0; }
 #halftone { position: absolute; inset: 0; opacity: .16;
   background-image: radial-gradient(#fff 1.6px, transparent 2px); background-size: 14px 14px;
   -webkit-mask-image: linear-gradient(115deg, #000 0%, transparent 55%); mask-image: linear-gradient(115deg, #000 0%, transparent 55%); }
@@ -216,28 +177,49 @@ html, body { margin: 0; background: #0b1b36; }
 .panel { position: absolute; }
 .edge { position: absolute; inset: 0; overflow: visible; } .edge svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .inner { position: absolute; inset: 6px; border-radius: 3px; overflow: hidden; }
-#viz, #term { left: 40px; top: 46px; width: 800px; height: 476px; transform: rotate(-.7deg); }
-#term { opacity: 0; }
+#viz, #term, #touchp { left: 40px; top: 46px; width: 800px; height: 476px; transform: rotate(-.7deg); }
+#term, #touchp { opacity: 0; }
 #idx { position: absolute; left: 0; top: 0; }
-#chart { position: absolute; inset: 0; opacity: 0; color: #e8eefc; }
-.grp { position: absolute; left: 22px; right: 22px; opacity: 0; }
-.grp h3 { margin: 0 0 6px; font: 800 25px "Liberation Sans", sans-serif; color: #f6b91d; }
-.row { position: relative; height: 42px; margin: 6px 0; }
-.row .lab { position: absolute; left: 0; top: 0; width: 196px; font: 700 21px/42px "Liberation Sans", sans-serif; color: #b7c3dd; }
-.row .bar { position: absolute; left: 206px; top: 5px; height: 24px; width: 0; border: 4px solid #07142b; border-radius: 6px; }
-.row .val { position: absolute; top: 0; font: 800 23px/42px "Liberation Sans", sans-serif; opacity: 0; white-space: nowrap; }
+.k { color: #7f93b8; } .v { color: #f6b91d; } .g { color: #68d391; } .r { color: #fc8181; }
+/* the lookup (one call, four callers) */
+#lookup { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0; }
+#lookbar { position: relative; height: 40px; background: #1d2a44; color: #9fb3d6; font: 600 19px "DejaVu Sans Mono", monospace; line-height: 40px; padding-left: 16px; }
+#lookbar b { color: #f6b91d; }
+#lookproj { position: absolute; right: 16px; top: 0; font: 700 17px/40px "Liberation Sans", sans-serif; color: #9fb3d6; }
+#looklines { position: absolute; left: 22px; top: 64px; right: 22px; font: 600 20px/38px "DejaVu Sans Mono", monospace; color: #e8eefc; white-space: pre; }
+#looknote { position: absolute; right: 18px; bottom: 10px; font: 600 17px "Liberation Sans", sans-serif; color: #7f93b8; }
+/* the bar charts */
+.page { position: absolute; inset: 0; padding: 14px 24px; opacity: 0; color: #e8eefc; }
+.page h2 { margin: 0; font: 800 25px "Liberation Sans", sans-serif; color: #f6b91d; }
+.page h2 small { display: block; margin-top: 2px; font-weight: 600; font-size: 19px; color: #9fb3d6; }
+.legend { position: absolute; right: 24px; top: 16px; font: 700 18px "Liberation Sans", sans-serif; color: #b7c3dd; }
+.legend i { display: inline-block; width: 18px; height: 18px; margin: 0 6px 0 14px; border: 3px solid #07142b; border-radius: 4px; vertical-align: -3px; }
+.blk { margin-top: 8px; opacity: 0; }
+.blk.hl { border-left: 5px solid #f6b91d; padding-left: 10px; }
+.blk h3 { margin: 0 0 2px; font: 700 19px "Liberation Sans", sans-serif; color: #b7c3dd; }
+.blk.hl h3 { color: #f6b91d; }
+.row { position: relative; height: 27px; }
+.row .bar { position: absolute; left: 0; top: 3px; height: 15px; width: 0; border: 3px solid #07142b; border-radius: 6px; }
+.row .val { position: absolute; top: 0; font: 800 21px/27px "Liberation Sans", sans-serif; opacity: 0; white-space: nowrap; }
 .own .bar { background: #fc8181; } .with .bar { background: #68d391; }
 .own .val { color: #fc8181; } .with .val { color: #68d391; }
-#print { position: absolute; left: 22px; right: 22px; bottom: 8px; font: 600 18px/24px "Liberation Sans", sans-serif; color: #9fb3d6; opacity: 0; }
+/* cards */
+.card { position: absolute; inset: 0; padding: 22px 34px; opacity: 0; color: #e8eefc; }
+.card h2 { margin: 0 0 18px; font: 800 30px "Liberation Sans", sans-serif; color: #f6b91d; }
+.card .line { font: 600 26px/44px "Liberation Sans", sans-serif; opacity: 0; }
+.card .line i { display: inline-block; width: 36px; color: #68d391; font-style: normal; font-weight: 800; }
+#touchp .line { font-size: 26px; }
+#dummy { position: absolute; left: 190px; top: 438px; z-index: 12; padding: 2px 22px; border: 6px dashed rgba(252,129,129,.8); border-radius: 12px; color: rgba(252,129,129,.9);
+  font: 900 50px "Liberation Sans", sans-serif; letter-spacing: 4px; transform: rotate(-3deg); opacity: 0; background: rgba(11,27,54,.35); }
+/* terminal */
 #termbar { position: relative; height: 40px; background: #1d2a44; color: #9fb3d6; font: 600 19px "DejaVu Sans Mono", monospace; line-height: 40px; padding-left: 16px; }
 #termbar b { color: #f6b91d; }
-#recon { position: absolute; right: 16px; top: 0; font: 600 15px/40px "Liberation Sans", sans-serif; color: #7f93b8; }
+#recon { position: absolute; right: 16px; top: 0; font: 800 18px/40px "Liberation Sans", sans-serif; color: #f6b91d; }
 #stamp { position: absolute; left: 424px; top: 454px; width: 420px; padding: 8px 16px 10px; background: #fff; border: 5px solid #07142b; border-radius: 8px; box-shadow: 7px 7px 0 #07142b;
   transform-origin: 50% 50%; opacity: 0; z-index: 7; text-align: center; }
 #stamp b { display: block; font: 900 36px/40px "Liberation Sans", sans-serif; color: #e53e3e; letter-spacing: 3px; }
-#stamp small { display: block; font: 700 19px/24px "Liberation Sans", sans-serif; color: #12284a; }
+#stamp small { display: block; font: 700 18px/24px "Liberation Sans", sans-serif; color: #12284a; }
 #lines { position: absolute; left: 20px; top: 52px; right: 20px; font: 600 23px/33px "DejaVu Sans Mono", monospace; color: #e8eefc; white-space: pre; }
-.k { color: #7f93b8; } .v { color: #f6b91d; } .g { color: #68d391; } .r { color: #fc8181; }
 #ghost { position: absolute; left: 22px; right: 22px; top: 222px; height: 196px; padding: 14px 18px; border: 4px dashed #fc8181; border-radius: 10px; background: #1a1424;
   transform-origin: 50% 0; opacity: 0; }
 #ghost small { display: block; color: #b7c3dd; font: 700 20px "Liberation Sans", sans-serif; letter-spacing: .5px; text-transform: uppercase; }
@@ -256,42 +238,44 @@ html, body { margin: 0; background: #0b1b36; }
 #caption { position: absolute; left: 60px; top: 566px; width: 1160px; height: 112px; transform: rotate(-.4deg); opacity: 0; }
 #captext { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 28px;
   font: 800 32px/38px "Liberation Sans", sans-serif; color: #12284a; }
-#sfx { position: absolute; left: 760px; top: 120px; font: italic 900 78px "Liberation Sans", sans-serif; color: #f6b91d; -webkit-text-stroke: 7px #07142b; paint-order: stroke fill;
-  opacity: 0; transform-origin: 50% 50%; text-shadow: 6px 6px 0 #07142b; letter-spacing: 1px; z-index: 5; }
 #stop { position: absolute; left: 690px; top: 96px; width: 152px; height: 152px; opacity: 0; z-index: 6; transform-origin: 50% 50%; }
 #stop .oct { position: absolute; inset: 0; background: #07142b; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 #stop .oct2 { position: absolute; inset: 7px; background: #e53e3e; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 #stop .oct3 { position: absolute; inset: 15px; border: 4px solid #fff; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 #stop span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 40px "Liberation Sans", sans-serif; color: #fff; letter-spacing: 2px; }
 #endcard { position: absolute; inset: 0; opacity: 0; z-index: 20; background: radial-gradient(circle at 50% 30%, #2c5282 0%, #12284a 70%); text-align: center; }
-#endcard svg.icon { position: absolute; left: 560px; top: 70px; width: 160px; height: 160px; }
-#cmd { position: absolute; left: 0; right: 0; top: 270px; font: 800 66px "DejaVu Sans Mono", monospace; color: #f6b91d; }
-#fine { position: absolute; left: 0; right: 0; top: 390px; font: 600 29px/42px "Liberation Sans", sans-serif; color: #d6e2fb; }
-#fine b { color: #fff; }
+#endcard svg.icon { position: absolute; left: 560px; top: 50px; width: 160px; height: 160px; }
+#cmd { position: absolute; left: 0; right: 0; top: 240px; font: 800 66px "DejaVu Sans Mono", monospace; color: #f6b91d; }
+#fine { position: absolute; left: 0; right: 0; top: 360px; font: 600 27px/40px "Liberation Sans", sans-serif; color: #d6e2fb; }
+#fine b { color: #fff; } #fine p { margin: 0 0 10px; }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="scene">
   <div id="halftone"></div>
   <div id="shake">
     <div class="panel" id="viz"><div class="edge" data-fill="#0d1424"></div><div class="inner">
       <svg id="idx" width="788" height="464" viewBox="0 0 788 464"></svg>
-      <div id="chart">
-        <div class="grp" id="g1" style="top:14px"><h3>Find the callers of a function</h3>
-          <div class="row own"><span class="lab">own tools</span><span class="bar" id="b1o"></span><span class="val" id="v1o">5 to 6 turns</span></div>
-          <div class="row with"><span class="lab">with fachwerk-mcp</span><span class="bar" id="b1w"></span><span class="val" id="v1w">2 to 3 turns</span></div></div>
-        <div class="grp" id="g2" style="top:196px"><h3>Rename a function over three files</h3>
-          <div class="row own"><span class="lab">own tools</span><span class="bar" id="b2o"></span><span class="val" id="v2o">12 to 17.7 turns</span></div>
-          <div class="row with"><span class="lab">with fachwerk-mcp</span><span class="bar" id="b2w"></span><span class="val" id="v2w">4 to 5 turns</span></div></div>
-        <div id="print">Claude Code on ssh-mitm, 139 files, 2 to 3 runs per cell, every run solved. The bars end at the highest value of each range. No difference on a bug fix.</div>
-      </div>
+      <div id="lookup"><div id="lookbar"><b>agent</b> &middot; fachwerk-mcp<span id="lookproj">ssh-mitm &middot; github.com/ssh-mitm/ssh-mitm</span></div><div id="looklines"></div><div id="looknote">answer shortened</div></div>
+      <div class="page" id="pageA"></div>
+      <div class="page" id="pageB"></div>
+      <div class="card" id="measured"><h2>How it was measured</h2><div id="measuredlines"></div></div>
     </div></div>
     <div class="panel" id="term"><div class="edge" data-fill="#0d1424"></div><div class="inner">
-      <div id="termbar"><b>agent</b> &middot; fachwerk-mcp<span id="recon">call reconstructed from the report</span></div>
+      <div id="termbar"><b>agent</b> &middot; fachwerk-mcp<span id="recon">call reconstructed &middot; retry illustrative</span></div>
       <div id="lines"></div>
       <div id="ghost"><small>would have been written:</small><div id="ghostcode">detect_deployment(os.environ)<u>()</u></div>
         <span class="chip red" id="chip1">ty: not-callable &times;2</span><span class="chip green" id="chip2">tests: passed &#10003;</span></div>
       <div id="refuse"></div>
+    </div></div>
+    <div class="panel" id="touchp"><div class="edge" data-fill="#0d1424"></div><div class="inner">
+      <div class="card" id="touch" style="opacity:1"><h2>What it touches</h2>
+        <div class="line"><i>&#10003;</i>Writes only .py and .pyi files</div>
+        <div class="line"><i>&#10003;</i>Checks the changes made through its own tools</div>
+        <div class="line"><i>&#10003;</i>Runs locally, no network calls of its own</div>
+        <div class="line"><i>&#10003;</i>A change over several files is written all or nothing</div>
+        <div class="line"><i>&#10003;</i>Preview with dry_run, undo since server start</div></div>
     </div></div>
     <div class="panel" id="botpanel"><div class="edge" data-fill="#f6b91d"></div><div class="inner"><div id="robotwrap"><svg class="app-bot app-bot-mittel bot-state-idle talk-m bot-aim-4" viewBox="0 0 200 200" width="200" height="200" focusable="false" aria-hidden="true"><ellipse class="bot-shadow" cx="100" cy="188" rx="40" ry="5.5"/>
 <g class="bot-float">
@@ -341,8 +325,44 @@ html, body { margin: 0; background: #0b1b36; }
 </g></svg></div></div></div>
     <div class="panel" id="caption"><div class="edge" data-fill="#ffe9a6" data-stroke="#07142b" data-shadow="9"></div><div id="captext"></div></div>
     <div id="stamp"><b>REAL SESSION</b><small>Claude Sonnet &middot; Claude Code &middot; ssh-mitm</small></div>
-    <div id="sfx">KA-CHUNK!</div>
     <div id="stop"><div class="oct"></div><div class="oct2"></div><div class="oct3"></div><span>STOP</span></div>
+    <div id="dummy">DUMMY VALUES</div>
+  </div>
+  </div>
+  <div id="title">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" class="icon" width="96" height="96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C5282"/>
+      <stop offset="1" stop-color="#12284A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="96" height="96" rx="20" fill="url(#bg)"/>
+
+  <!-- Half-timbered gable: roof, wall, rail, posts and braces -->
+  <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M12 46 L48 15 L84 46"/>
+    <path d="M22 46 V82 H74 V46"/>
+    <path d="M48 15 V82"/>
+    <path d="M22 82 L48 64 L74 82"/>
+    <path d="M22 46 L48 64 L74 46"/>
+  </g>
+
+  <!-- Tool nodes on the joints -->
+  <g fill="#F6B91D" stroke="#12284A" stroke-width="2.5">
+    <circle cx="48" cy="15" r="6"/>
+    <circle cx="22" cy="46" r="5"/>
+    <circle cx="74" cy="46" r="5"/>
+    <circle cx="48" cy="64" r="6"/>
+  </g>
+</svg>
+
+    <div id="ttl">fachwerk-mcp</div>
+    <div id="tag">Symbol index and checked write tools for coding agents on Python projects</div>
+    <div id="gate"><span class="gchip">&#10003; write gate</span>ruff and ty check every change made with its write tools</div>
+    <div id="clients">Connects to Claude Code, Codex, OpenCode, Cursor and VS Code</div>
   </div>
   <div id="endcard">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" class="icon" width="96" height="96">
@@ -375,15 +395,18 @@ html, body { margin: 0; background: #0b1b36; }
 </svg>
 
     <div id="cmd">uvx fachwerk-mcp init</div>
-    <div id="fine"><b>Python only. Beta. Runs locally.</b><br>The mistake in the middle was real (Claude Sonnet, measurement run on ssh-mitm).<br>The gate missed it then. It refuses it now.</div>
+    <div id="fine"></div>
   </div>
 </div>
 <script>
-const T = {"a1": 0.5, "a2": 6.928, "a3": 10.151, "b1": 17.875, "b2": 20.479, "b2b": 24.377, "b3": 27.095, "b4": 28.718, "b5": 34.275, "a4": 38.228, "z": 40.697, "end": 46.854};
+const T = {"scene": 5.0, "a1": 6.1, "a1b": 12.049, "a2": 21.708, "a2c": 25.705, "a2r": 27.654, "a2s": 29.923, "a2b": 32.747, "a3": 37.584, "m1": 41.981, "b1": 51.178, "b2": 55.851, "b2b": 59.749, "b3": 62.467, "b4": 64.09, "b5": 69.647, "c1": 73.6, "z": 83.095, "end": 89.167};
+const DATA = {"numbers": {"_comment": "All numbers of the video, taken from the table 'Fewer turns, lower cost' of the fachwerk-mcp README (Sonnet in Claude Code, four tasks on ssh-mitm). Each pair is [own tools, with fachwerk-mcp]. 'dummy: true' shows a DUMMY VALUES stamp. No version numbers and no intervals on purpose.", "dummy": false, "turns": {"callers": [6.0, 3.0], "rename": [15.2, 5.4], "signature": [16.2, 7.2], "bug": [16.8, 14.0]}, "cost_usd": {"callers": [0.061, 0.046], "rename": [0.084, 0.062], "signature": [0.111, 0.088], "bug": [0.177, 0.151]}, "tasks": ["callers", "rename", "signature", "bug"], "task_titles": {"callers": "Callers of a function", "rename": "Rename over three files", "signature": "Change a signature", "bug": "Fix a real bug shown by an integration test"}, "highlight": "bug", "bars_note": "mean per task; one turn = one round trip to the model", "callers_demo": [["state.py", "flatpak_has_broad_filesystem_access"], ["state.py", "get_state_dir"], ["server/__init__.py", "_exit_on_host_key_permission_denied"], ["cli.py", "main"]], "project": "ssh-mitm", "project_url": "github.com/ssh-mitm/ssh-mitm", "fine_print": ["Sonnet in Claude Code on ssh-mitm", "Open source, about 150 files, 254 tests", "5 to 8 runs per task and arm, all 55 solved", "Cost is an API-price estimate", "A subscription does not pay it", "One model, one project; not code quality"], "show_python_only": false}, "captions": {"a1": "fachwerk-mcp gives your coding agent an index of your Python project.", "a1b": "Here on ssh-mitm, an open-source Python project. Who calls this function? One lookup, four callers.", "a2": "We count turns, one round trip to the model, on the same project.", "a2c": "Callers: six down to three.", "a2r": "A rename: fifteen down to five.", "a2s": "A signature change: sixteen down to seven.", "a2b": "A real bug, shown by an integration test: seventeen down to fourteen.", "a3": "The estimated API cost per task is lower in all four.", "m1": "Measured with Sonnet in Claude Code on ssh-mitm, five to eight runs per task, every run solved.", "b1": "The same server checks every change made through its tools before it is written.", "b2": "This mistake was made by a real LLM, in a real session.", "b2b": "A regex left old parentheses behind.", "b3": "The tests still passed.", "b4": "Now the gate refuses it.", "b5": "Escape the parentheses, and it goes through.", "c1": "It writes only Python files, runs locally, and writes a change over several files all or nothing.", "z": "To try it: uvx fachwerk-mcp init."}};
+const N = DATA.numbers;
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOutBack = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const easeInOut = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+const fade = (t, t0, d) => clamp((t - t0) / d);
 
 // ---------------------------------------------------------------- robot
 const BOT = document.querySelector("#robotwrap svg");
@@ -399,22 +422,24 @@ function botAt(t) {
   if (t < T.a2) return ["point", 12];
   if (t < T.a3) return ["idle", 12];
   if (t < T.b1) return ["happy", 12];
-  if (t < T.b1 + 3.0) return ["think", 12];
-  if (t < T.b1 + 3.9) return ["point", 12];
+  if (t < T.b1 + 3.9) return ["think", 12];
+  if (t < T.b1 + 5.0) return ["point", 12];
   if (t < T.b4 - 0.05) return ["confused", 12];
   if (t < T.b5) return ["alert", 12];
-  return ["happy", 12];
+  if (t < T.c1) return ["happy", 12];
+  return ["idle", 12];
 }
+const ANIM_RATE = 0.5;   // the css animations of the robot run at half speed
 function driveAnimations(t) {
   // every css animation or transition is paused and set to the time since it first appeared
   document.getAnimations().forEach((a) => {
     if (a.__t0 === undefined) a.__t0 = t;
     a.pause();
-    a.currentTime = Math.max(0, (t - a.__t0) * 1000);
+    a.currentTime = Math.max(0, (t - a.__t0) * 1000 * ANIM_RATE);
   });
 }
 
-// ---------------------------------------------------------------- index scene (files become an index)
+// ---------------------------------------------------------------- scene 1: files become an index
 const FILES = ["state.py", "cli.py", "server.py", "utils.py", "auth.py", "session.py", "config.py", "proxy.py", "logger.py", "plugins.py"];
 let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -441,63 +466,95 @@ const TAGS = [["class", 420, 56], ["function", 84, 196], ["method", 536, 196]];
   });
   $("idx").innerHTML = s;
 })();
-
 function indexScene(t) {
   const a = t - T.a1;
+  $("idx").style.opacity = String(1 - fade(t, T.a1b - 0.4, 0.6));
   CARDS.forEach((c, i) => {
-    const p = easeInOut(clamp((a - 0.6 - i * 0.04) / 1.5));
+    const p = easeInOut(clamp((a - 0.6 - i * 0.05) / 1.6));
     const x = c.x + (394 - 52 - c.x) * p, y = c.y + (232 - 35 - c.y) * p, sc = 1 - 0.92 * p, r = c.r * (1 - p);
     const el = $("card" + i);
     el.setAttribute("transform", `translate(${x + 52} ${y + 35}) rotate(${r}) scale(${sc}) translate(-52 -35)`);
-    el.setAttribute("opacity", String(1 - clamp((a - 1.7 - i * 0.03) / 0.35)));
+    el.setAttribute("opacity", String(1 - clamp((a - 1.9 - i * 0.04) / 0.6)));
   });
   BEAMS.forEach((_, i) => {
-    const p = clamp((a - 1.7 - i * 0.3) / 0.55);
+    const p = clamp((a - 2.0 - i * 0.4) / 0.8);
     const el = $("beam" + i);
     el.setAttribute("stroke-dashoffset", String(1 - p));
     el.setAttribute("opacity", p > 0 ? "1" : "0");
   });
   NODES.forEach((n, i) => {
-    const p = clamp((a - 3.2 - i * 0.22) / 0.25);
+    const p = clamp((a - 4.2 - i * 0.25) / 0.45);
     const el = $("node" + i);
     el.setAttribute("opacity", p > 0 ? "1" : "0");
     el.setAttribute("r", String(n[2] * easeOutBack(p)));
   });
   TAGS.forEach(([_t, x, y], i) => {
-    const p = clamp((a - 3.9 - i * 0.35) / 0.25);
+    const p = clamp((a - 5.0 - i * 0.35) / 0.45);
     const el = $("tag" + i);
     el.setAttribute("opacity", String(p));
     el.setAttribute("transform", `translate(0 ${(1 - p) * 14})`);
   });
 }
 
-// ---------------------------------------------------------------- numbers scene
-const SCALE = 340 / 18;
-function bar(id, vid, value, t0, dur, t) {
-  const p = easeInOut(clamp((t - t0) / dur));
-  $(id).style.width = value * SCALE * p + "px";
-  const v = $(vid);
-  v.style.left = 206 + 8 + value * SCALE * p + 12 + "px";
-  v.style.opacity = String(clamp((t - t0 - dur + 0.1) / 0.25));
-}
-function chartScene(t) {
-  $("idx").style.opacity = String(1 - clamp((t - (T.a2 - 0.35)) / 0.35));
-  $("chart").style.opacity = String(clamp((t - (T.a2 - 0.35)) / 0.35));
-  $("g1").style.opacity = String(clamp((t - (T.a2 - 0.1)) / 0.3));
-  bar("b1o", "v1o", 6, T.a2 + 0.3, 1.0, t);
-  bar("b1w", "v1w", 3, T.a2 + 0.9, 1.0, t);
-  $("g2").style.opacity = String(clamp((t - (T.a3 - 0.2)) / 0.3));
-  bar("b2o", "v2o", 17.7, T.a3 + 0.3, 1.4, t);
-  bar("b2w", "v2w", 5, T.a3 + 1.4, 1.2, t);
-  $("print").style.opacity = String(clamp((t - (T.a3 + 0.8)) / 0.4));
+// ---------------------------------------------------------------- scene 1b: one lookup, four callers
+function lookupScene(t) {
+  $("lookup").style.opacity = String(fade(t, T.a1b - 0.3, 0.5) * (1 - fade(t, T.a2 - 0.4, 0.5)));
+  let html = '<span class="g">&#9679;</span> code_read\n  <span class="k">target</span>  <span class="v">detect_deployment</span>\n  <span class="k">view</span>    <span class="v">refs</span>\n\n';
+  const k = Math.min(N.callers_demo.length, Math.max(0, Math.floor((t - (T.a1b + 0.5)) / 0.45) + 1));
+  if (t >= T.a1b + 0.4) html += `<span class="g">${N.callers_demo.length} callers</span>\n`;
+  N.callers_demo.slice(0, k).forEach(([file, fn]) => { html += `  <span class="k">${file.padEnd(19)}</span>${fn}\n`; });
+  $("looklines").innerHTML = html;
 }
 
-// ---------------------------------------------------------------- gate scene (terminal)
+// ---------------------------------------------------------------- scene 2 and 3: bars (numbers come from numbers.json)
+const TASKS = N.tasks;
+const SCALE = 340;
+function buildPage(id, title, sub, values, fmt) {
+  const max = Math.max(...TASKS.flatMap((k) => values[k]));
+  let html = `<h2>${title} <small>${sub}</small></h2><div class="legend"><i style="background:#fc8181"></i>own tools<i style="background:#68d391"></i>with fachwerk-mcp</div>`;
+  TASKS.forEach((k) => {
+    html += `<div class="blk${k === N.highlight ? " hl" : ""}" id="${id}_${k}"><h3>${N.task_titles[k]}</h3>` +
+      `<div class="row own"><span class="bar" id="${id}_${k}_o"></span><span class="val" id="${id}_${k}_ov">${fmt(values[k][0])}</span></div>` +
+      `<div class="row with"><span class="bar" id="${id}_${k}_w"></span><span class="val" id="${id}_${k}_wv">${fmt(values[k][1])}</span></div></div>`;
+  });
+  $(id).innerHTML = html;
+  return max;
+}
+const MAX_A = buildPage("pageA", "Turns per task", `(${N.bars_note})`, N.turns, (v) => v.toFixed(1));
+const MAX_B = buildPage("pageB", "Estimated API cost per task", "(USD, API-price estimate)", N.cost_usd, (v) => "$" + v.toFixed(3));
+function growBar(barId, valId, value, max, t0, dur, t) {
+  const p = easeInOut(clamp((t - t0) / dur));
+  const w = (value / max) * SCALE * p;
+  $(barId).style.width = w + "px";
+  const v = $(valId);
+  v.style.left = w + 6 + 14 + "px";
+  v.style.opacity = String(fade(t, t0 + dur - 0.15, 0.25));
+}
+function group(id, k, values, max, t0, t) {
+  $(`${id}_${k}`).style.opacity = String(fade(t, t0 - 0.1, 0.4));
+  growBar(`${id}_${k}_o`, `${id}_${k}_ov`, values[k][0], max, t0, 1.3, t);
+  growBar(`${id}_${k}_w`, `${id}_${k}_wv`, values[k][1], max, t0 + 0.5, 1.3, t);
+}
+function chartScene(t) {
+  const m0 = T.m1 - 0.2;   // the card "How it was measured" comes with its sentence
+  $("pageA").style.opacity = String(fade(t, T.a2 - 0.3, 0.5) * (1 - fade(t, T.a3 - 0.4, 0.5)));
+  [T.a2c, T.a2r, T.a2s, T.a2b].forEach((t0, i) => group("pageA", TASKS[i], N.turns, MAX_A, t0 + 0.1, t));
+  $("pageB").style.opacity = String(fade(t, T.a3 - 0.3, 0.5) * (1 - fade(t, m0, 0.5)));
+  TASKS.forEach((k, i) => group("pageB", k, N.cost_usd, MAX_B, T.a3 + 0.2 + i * 0.4, t));
+  $("measured").style.opacity = String(fade(t, m0 + 0.1, 0.5));
+  let html = "";
+  N.fine_print.forEach((line, i) => { html += `<div class="line" style="opacity:${fade(t, m0 + 0.4 + i * 0.35, 0.4)}"><i>&#10003;</i>${line}</div>`; });
+  $("measuredlines").innerHTML = html;
+  const showDummy = N.dummy && t >= T.a2 - 0.4 && t <= T.b1 - 0.5;
+  $("dummy").style.opacity = showDummy ? "1" : "0";
+}
+
+// ---------------------------------------------------------------- scene 4: the gate (terminal)
 const CALL = [
-  [0.0, 44, '<span class="g">&#9679;</span> code_replace_in_files'],
-  [0.8, 44, '  <span class="k">old</span>    <span class="v">detect_deployment()</span>'],
-  [1.7, 44, '  <span class="k">new</span>    <span class="v">detect_deployment(os.environ)</span>'],
-  [2.5, 44, '  <span class="k">regex</span>  <span class="v">true</span>'],
+  [0.0, 30, '<span class="g">&#9679;</span> code_replace_in_files'],
+  [0.9, 30, '  <span class="k">old</span>    <span class="v">detect_deployment()</span>'],
+  [1.9, 30, '  <span class="k">new</span>    <span class="v">detect_deployment(os.environ)</span>'],
+  [3.3, 30, '  <span class="k">regex</span>  <span class="v">true</span>'],
 ];
 const CALL_FIXED_OLD = '  <span class="k">old</span>    <span class="g">detect_deployment\\(\\)</span>';
 const REFUSE = [
@@ -525,67 +582,79 @@ function gateScene(t) {
     CALL.forEach(([d0, cps, line]) => {
       if (t >= b1 + d0) html += typed(line, Math.floor(clamp((t - b1 - d0) * cps, 0, 999))) + "\n";
     });
-    if (t >= b1 + 3.3 && t < T.b4 - 0.05 && Math.floor(t * 3) % 2 === 0) html += '<span class="k">&#9608;</span>';
+    if (t >= b1 + 3.8 && t < T.b4 - 0.05 && Math.floor(t * 3) % 2 === 0) html += '<span class="k">&#9608;</span>';
   } else {
     html += CALL[0][2] + "\n" + CALL_FIXED_OLD + "\n" + CALL[2][2] + "\n" + CALL[3][2] + "\n";
     if (t >= T.b5 + 0.9) html += '\n<span class="g">&#10003; applied</span>';
   }
   $("lines").innerHTML = html;
 
-  const gStart = T.b2b + 0.5;
-  const gin = clamp((t - gStart) / 0.25), gout = clamp((t - T.b4) / 0.1);
+  const gin = fade(t, T.b2b + 0.5, 0.5), gout = fade(t, T.b4 - 0.15, 0.3);
   const g = $("ghost");
   g.style.opacity = String(gin * (1 - gout));
   g.style.transform = `scale(${0.85 + 0.15 * easeOutBack(gin)})`;
-  const c1 = clamp((t - (T.b2b + 1.5)) / 0.2), c2 = clamp((t - (T.b3 + 0.15)) / 0.2);
+  const c1 = fade(t, T.b2b + 1.4, 0.45), c2 = fade(t, T.b3 + 0.1, 0.45);
   $("chip1").style.opacity = String(c1); $("chip1").style.transform = `scale(${easeOutBack(c1)})`;
   $("chip2").style.opacity = String(c2); $("chip2").style.transform = `scale(${easeOutBack(c2)})`;
 
   const r = $("refuse");
-  r.style.opacity = String(clamp((t - (T.b4 + 0.05)) / 0.12) * (1 - clamp((t - T.b5) / 0.12)));
-  const shown = Math.min(REFUSE.length, Math.max(0, Math.floor((t - (T.b4 + 0.1)) / 0.28) + 1));
+  r.style.opacity = String(fade(t, T.b4 + 0.2, 0.3) * (1 - fade(t, T.b5, 0.3)));
+  const shown = Math.min(REFUSE.length, Math.max(0, Math.floor((t - (T.b4 + 0.3)) / 0.45) + 1));
   r.innerHTML = REFUSE.slice(0, shown).join("\n");
 
   const sg = $("stop");
-  const s = clamp((t - (T.b4 - 0.05)) / 0.17), sOut = clamp((t - T.b5) / 0.15);
+  const s = fade(t, T.b4 - 0.05, 0.4), sOut = fade(t, T.b5, 0.4);
   sg.style.opacity = String(t >= T.b4 - 0.05 ? 1 - sOut : 0);
   sg.style.transform = `scale(${2.4 - 1.4 * easeOutBack(s)}) rotate(${-9 * s}deg)`;
 
-  const k = clamp((t - (b1 + 3.0)) / 0.16), kOut = clamp((t - (b1 + 3.7)) / 0.2);
-  $("sfx").style.opacity = String(t >= b1 + 3.0 ? 1 - kOut : 0);
-  $("sfx").style.transform = `rotate(-9deg) scale(${0.4 + 0.6 * easeOutBack(k)})`;
-
   const shake = $("shake");
   const dt = t - (T.b4 - 0.05);
-  if (dt > 0 && dt < 0.4) {
-    const a = (1 - dt / 0.4) * 9;
-    shake.style.transform = `translate(${Math.sin(dt * 90) * a}px, ${Math.cos(dt * 77) * a}px)`;
+  if (dt > 0 && dt < 0.9) {
+    const a = (1 - dt / 0.9) * 9;
+    shake.style.transform = `translate(${Math.sin(dt * 40) * a}px, ${Math.cos(dt * 33) * a}px)`;
   } else shake.style.transform = "none";
 }
 
+// ---------------------------------------------------------------- scene 5: what it touches
+function touchScene(t) {
+  document.querySelectorAll("#touch .line").forEach((el, i) => { el.style.opacity = String(fade(t, T.c1 + 0.3 + i * 1.1, 0.5)); });
+}
+
 // ---------------------------------------------------------------- captions (the text stays during the pauses)
-const CAPTIONS = [
-  ["a1", "fachwerk-mcp gives your coding agent an index of your Python project."],
-  ["a2", "Callers: two or three turns instead of five or six."],
-  ["a3", "A rename over three files: four or five instead of twelve to eighteen."],
-  ["b1", "Every change is checked before it is written."],
-  ["b2", "This mistake was made by a real LLM, in a real session."],
-  ["b2b", "A regex left old parentheses behind."],
-  ["b3", "The tests still passed."],
-  ["b4", "Now the gate refuses it."],
-  ["b5", "Escape the parentheses, and it goes through."],
-  ["a4", "Python only, and still in beta."],
-];
+const CAPTION_ORDER = ["a1", "a1b", "a2", "a2c", "a2r", "a2s", "a2b", "a3", "m1", "b1", "b2", "b2b", "b3", "b4", "b5", "c1", "z"];
 let lastCaption = -1;
 function captions(t) {
   let idx = -1;
-  CAPTIONS.forEach(([name], i) => { if (t >= T[name]) idx = i; });
+  CAPTION_ORDER.forEach((name, i) => { if (t >= T[name]) idx = i; });
   const capEl = $("caption");
-  if (idx < 0 || t >= T.z - 0.3) { capEl.style.opacity = "0"; return; }
-  if (idx !== lastCaption) { $("captext").textContent = CAPTIONS[idx][1]; lastCaption = idx; }
-  const p = clamp((t - T[CAPTIONS[idx][0]]) / 0.12);
+  if (idx < 0 || t >= T.z - 0.5) { capEl.style.opacity = "0"; return; }
+  if (idx !== lastCaption) { $("captext").textContent = DATA.captions[CAPTION_ORDER[idx]]; lastCaption = idx; }
+  const p = fade(t, T[CAPTION_ORDER[idx]], 0.35);
   capEl.style.opacity = String(p);
-  capEl.style.transform = `rotate(-.4deg) translateY(${(1 - p) * 16}px)`;
+  capEl.style.transform = `rotate(-.4deg) translateY(${(1 - p) * 24}px)`;
+}
+
+// ---------------------------------------------------------------- robot motion and stamp
+function hop(t, t0) {
+  const h = t - t0;
+  return h > 0 && h < 1.4 ? Math.abs(Math.sin((h / 1.4) * Math.PI * 2)) * 22 * (1 - h / 1.4) : 0;
+}
+function robotMotion(t) {
+  let dx = (1 - easeOutBack(clamp((t - (T.scene + 0.4)) / 1.5))) * 130;   // comes in from the right
+  let dy = Math.sin(t * 1.3) * 5;                                          // gentle sway
+  let rot = 0;
+  const k = t - (T.b1 + 3.9);                                              // a small jolt when the call is sent
+  if (k > 0 && k < 0.9) dy -= Math.sin((k / 0.9) * Math.PI) * 18;
+  const s = t - (T.b4 - 0.05);                                             // recoil when the stop sign hits
+  if (s > 0 && s < 1.1) { dx += (1 - s / 1.1) * 26 * Math.cos(s * 18); rot = (1 - s / 1.1) * 5 * Math.sin(s * 14); }
+  dy -= hop(t, T.a3 + 1.2) + hop(t, T.b5 + 0.2);
+  $("robotwrap").style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+}
+function stamp(t) {
+  const p = fade(t, T.b2, 0.45), out = fade(t, T.c1 - 0.8, 0.5);
+  const el = $("stamp");
+  el.style.opacity = String(t >= T.b2 ? 1 - out : 0);
+  el.style.transform = `scale(${2.0 - 1.0 * easeOutBack(p)})`;
 }
 
 // ---------------------------------------------------------------- frames drawn by hand
@@ -611,28 +680,11 @@ function sketchEdges() {
 }
 sketchEdges();
 
-// ---------------------------------------------------------------- robot motion and stamp
-function hop(t, t0) {
-  const h = t - t0;
-  return h > 0 && h < 0.7 ? Math.abs(Math.sin((h / 0.7) * Math.PI * 2)) * 22 * (1 - h / 0.7) : 0;
-}
-function robotMotion(t) {
-  let dx = (1 - easeOutBack(clamp((t - 0.1) / 0.7))) * 130;   // comes in from the right
-  let dy = Math.sin(t * 2.2) * 4;                                // gentle sway
-  let rot = 0;
-  const k = t - (T.b1 + 3.0);                                    // jolt when the button is pressed
-  if (k > 0 && k < 0.4) dy -= Math.sin((k / 0.4) * Math.PI) * 18;
-  const s = t - (T.b4 - 0.05);                                   // recoil when the stop sign hits
-  if (s > 0 && s < 0.5) { dx += (1 - s / 0.5) * 26 * Math.cos(s * 40); rot = (1 - s / 0.5) * 5 * Math.sin(s * 30); }
-  dy -= hop(t, T.a3 + 1.2) + hop(t, T.b5 + 0.2);
-  $("robotwrap").style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
-}
-function stamp(t) {
-  const p = clamp((t - T.b2) / 0.2), out = clamp((t - (T.a4 - 0.1)) / 0.3);
-  const el = $("stamp");
-  el.style.opacity = String(t >= T.b2 ? 1 - out : 0);
-  el.style.transform = `rotate(-5deg) scale(${2.3 - 1.3 * easeOutBack(p)})`;
-}
+// the end card
+$("fine").innerHTML =
+  `<p><b>${N.show_python_only ? "Python projects only. " : ""}Runs locally.</b></p>` +
+  `<p>init asks first and adds one entry per client.</p>` +
+  `<p>The mistake shown was real (Claude Sonnet, measurement run on ssh-mitm).<br>The gate missed it then. It refuses it now.</p>`;
 
 // ---------------------------------------------------------------- one frame
 function render(t) {
@@ -640,17 +692,31 @@ function render(t) {
   setBot(st, aim);
   driveAnimations(t);
 
-  // the left panel changes from the index and the numbers to the terminal
-  const sw = clamp((t - (T.b1 - 0.6)) / 0.5);
+  // the left panel: index, lookup and numbers, then the terminal, then the card "What it touches"
+  const sw = fade(t, T.b1 - 0.9, 0.8), tc = fade(t, T.c1 - 0.6, 0.6);
   $("viz").style.opacity = String(1 - sw);
-  $("term").style.opacity = String(sw);
+  $("term").style.opacity = String(sw * (1 - tc));
+  $("touchp").style.opacity = String(tc);
   indexScene(t);
+  lookupScene(t);
   chartScene(t);
   gateScene(t);
+  touchScene(t);
   captions(t);
   robotMotion(t);
   stamp(t);
-  $("endcard").style.opacity = String(clamp((t - (T.z - 0.3)) / 0.3));
+
+  // title card: fades in, the lines follow, then the scene takes over
+  const swap = fade(t, T.scene, 1.0);
+  $("scene").style.opacity = String(swap);
+  $("title").style.opacity = String(fade(t, 0, 1.0) * (1 - swap));
+  const logo = $("title").querySelector("svg.icon");
+  logo.style.transform = `scale(${0.5 + 0.5 * easeOutBack(fade(t, 0.2, 1.0))})`;
+  $("ttl").style.opacity = String(fade(t, 0.9, 0.8));
+  $("tag").style.opacity = String(fade(t, 1.4, 0.8));
+  $("gate").style.opacity = String(fade(t, 2.0, 0.8));
+  $("clients").style.opacity = String(fade(t, 2.6, 0.8));
+  $("endcard").style.opacity = String(fade(t, T.z - 0.5, 0.5));
 }
 render(0);
 </script>

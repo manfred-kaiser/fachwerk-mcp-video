@@ -1,0 +1,22 @@
+Third-party material and names used in this repository
+
+This list is for information. It is not legal advice.
+
+Included in the repository
+- assets/icon.svg: the fachwerk-mcp icon, from fachwerk-mcp (MIT licence, Manfred Kaiser).
+- assets/robot.svg and assets/robot.css: the robot figure (design A2 v2) from the bootstrap template of the
+  copyright holder, extracted by extract_robot.py. Only the rules of the robot are kept.
+- audio/*.wav: speech generated with Kokoro-82M (voice af_heart). According to its model card, Kokoro is
+  published under the Apache License 2.0. The model files are not part of this repository; models.sha256 lists
+  the files that setup.sh downloads.
+
+Used when the video is built, not included
+- kokoro-onnx and its model files (Apache License 2.0 according to the project), imageio-ffmpeg (BSD-2-Clause,
+  brings an ffmpeg binary with its own licence), Chromium, Node.js, Pillow.
+- The fonts Liberation Sans and DejaVu Sans Mono are used by name from the system for the rendering; they are
+  not part of this repository.
+
+Names
+- fachwerk-mcp, ssh-mitm, Claude, Claude Code, Claude Sonnet, Codex, Cursor, OpenCode, VS Code, ruff, ty and
+  other names in the video belong to their owners. The video is not made, endorsed or sponsored by them.
+  The numbers in the video are the author's own measurements (see README.md, "What is real and what is not").

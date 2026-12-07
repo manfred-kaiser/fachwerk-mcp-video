@@ -1,0 +1,83 @@
+{
+  "_comment": "All numbers of the video, taken from the table 'Fewer turns, lower cost' of the fachwerk-mcp README (Sonnet in Claude Code, four tasks on ssh-mitm). Each pair is [own tools, with fachwerk-mcp]. 'dummy: true' shows a DUMMY VALUES stamp. No version numbers and no intervals on purpose.",
+  "dummy": false,
+  "turns": {
+    "callers": [
+      6.0,
+      3.0
+    ],
+    "rename": [
+      15.2,
+      5.4
+    ],
+    "signature": [
+      16.2,
+      7.2
+    ],
+    "bug": [
+      16.8,
+      14.0
+    ]
+  },
+  "cost_usd": {
+    "callers": [
+      0.061,
+      0.046
+    ],
+    "rename": [
+      0.084,
+      0.062
+    ],
+    "signature": [
+      0.111,
+      0.088
+    ],
+    "bug": [
+      0.177,
+      0.151
+    ]
+  },
+  "tasks": [
+    "callers",
+    "rename",
+    "signature",
+    "bug"
+  ],
+  "task_titles": {
+    "callers": "Callers of a function",
+    "rename": "Rename over three files",
+    "signature": "Change a signature",
+    "bug": "Fix a real bug shown by an integration test"
+  },
+  "highlight": "bug",
+  "bars_note": "mean per task; one turn = one round trip to the model",
+  "callers_demo": [
+    [
+      "state.py",
+      "flatpak_has_broad_filesystem_access"
+    ],
+    [
+      "state.py",
+      "get_state_dir"
+    ],
+    [
+      "server/__init__.py",
+      "_exit_on_host_key_permission_denied"
+    ],
+    [
+      "cli.py",
+      "main"
+    ]
+  ],
+  "project": "ssh-mitm",
+  "project_url": "github.com/ssh-mitm/ssh-mitm",
+  "fine_print": [
+    "Sonnet in Claude Code on ssh-mitm",
+    "Open source, about 150 files, 254 tests",
+    "5 to 8 runs per task and arm, all 55 solved",
+    "Cost is an API-price estimate",
+    "A subscription does not pay it",
+    "One model, one project; not code quality"
+  ],
+  "show_python_only": false
+}

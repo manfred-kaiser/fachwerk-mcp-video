@@ -33,16 +33,17 @@ def blocks(text: str) -> list[tuple[str, str]]:
     return result
 
 
+ROBOT = re.compile(r"bot-|app-bot")   # rules of the robot only (a plain "bot" also matches Bootstrap's "...-bottom")
 kept = []
 for prelude, body in blocks(css):
     if prelude.startswith("@keyframes"):
-        if "bot" in prelude:
+        if ROBOT.search(prelude):
             kept.append(prelude + body)
     elif prelude.startswith("@media"):
-        inner = [(p, b) for p, b in blocks(body[1:-1]) if "bot" in p]
+        inner = [(p, b) for p, b in blocks(body[1:-1]) if ROBOT.search(p)]
         if inner:
             kept.append(prelude + "{" + "".join(p + b for p, b in inner) + "}")
-    elif "bot" in prelude or ("--app-bot" in body):
+    elif ROBOT.search(prelude) or "--app-bot" in body:
         kept.append(prelude + body)
 
 tokens = {}

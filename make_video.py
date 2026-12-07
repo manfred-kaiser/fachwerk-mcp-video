@@ -16,7 +16,7 @@ frames = Path(sys.argv[1])
 name = sys.argv[2]
 timeline = json.loads((base / "timeline.json").read_text())
 end = timeline["end"]
-segments = [key for key in timeline if key != "end"]
+segments = [key for key in timeline if key not in ("end", "scene")]
 ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
 out = base / "out"
 out.mkdir(exist_ok=True)
