@@ -1,24 +1,38 @@
-# fachwerk-mcp teaser video
+# fachwerk-mcp explainer video
 
-A 10 second comic teaser for fachwerk-mcp. Private working repository, not published.
+A comic explainer video for fachwerk-mcp, 46.9 seconds, with a narrator. Private working repository, not published.
 
-- Result: `out/teaser.mp4` (1280x720, 24 fps, H.264 and AAC, 10.0 s, 1.0 MB) and `out/teaser.gif` (silent, 640 px, 0.85 MB).
-- Story: a real agent mistake (regex with an empty group `()`), the gate refuses it, the fix goes through.
-- Language: English. Voice: Kokoro-82M, voice `af_heart`, speed 1.1.
+- Result: `out/explainer.mp4` (1280x720, 24 fps, H.264 and AAC, 3.8 MB) and `out/explainer.gif` (silent, 640 px, 2.9 MB).
+- Language: English. Voice: Kokoro-82M, voice `af_heart`, speed 1.0.
 - Robot: design A2 v2 of the bootstrap template (`assets/robot.svg` and `assets/robot.css`, extracted by `extract_robot.py`).
+- Pauses: the picture stays and nobody talks after the index (1.5 s), the numbers (3.5 s), the refusal (4 s), the fix (1.5 s) and on the end card (3 s). See `GAPS` in `build_scene.py`.
+- `out/teaser.*` was an earlier 10 second version and is kept in the history only.
+
+## Story
+
+1. What it is: Python files become an index of functions, classes and methods.
+2. What it brings: turns with and without the tools (two bar pairs, with the fine print).
+3. The write gate: an agent mistake from a real session, refused before anything is written, then the fix.
+4. End card: `uvx fachwerk-mcp init`, "Python only. Beta. Runs locally."
+
+Narration (`tts_segments.py`) and captions (`CAPTIONS` in `scene.tpl.html`) use the same sentences.
 
 ## What is real and what is not
 
 | On screen | Status | Source |
 |---|---|---|
-| The agent mistake: pattern `detect_deployment()` left the old parentheses, giving `detect_deployment(os.environ)()` | real, from a measurement run (Sonnet, `signature` task, ssh-mitm) | fachwerk-mcp `docs/measurements.md` ("New ty finding not reported"), `docs/why-ruff-and-ty.md` ("A real case") |
-| ty `not-callable` x2, tests passed | real, same run | same |
+| Turns: callers 5 to 6 against 2 to 3, rename 12 to 17.7 against 4 to 5; "every run solved"; "no difference on a bug fix" | real, measured | fachwerk-mcp `README.md` and `docs/measurements.md` (Claude Code, ssh-mitm commit d516621, 139 files, 2 to 3 runs per cell). The bars end at the highest value of each range. |
+| The agent mistake: pattern `detect_deployment()` left the old parentheses, giving `detect_deployment(os.environ)()`; ty `not-callable` x2; tests passed | real, from a measurement run (Claude Sonnet in Claude Code, headless, `signature` task, ssh-mitm) | `docs/measurements.md` ("New ty finding not reported"), `docs/why-ruff-and-ty.md` ("A real case") |
+| The sticker "REAL SESSION" | the run was a real session of Claude Code with Claude Sonnet | same |
+| The tool call in the terminal | reconstructed (the label says so) | No log of the run exists (the runs used `--no-session-persistence`). The parameter names are those of `code_replace_in_files`; which tool the agent used is not recorded. |
 | Refusal text "The pattern contains an empty group ..." | real text of the current code | `src/fachwerk_mcp/code/regex_edit.py`, checked on 2026-12-07 by calling `compile_pattern("detect_deployment()")` (refused) and `compile_pattern(r"detect_deployment\(\)")` (accepted); `tests/code/test_regex_edit.py` passed (35 tests) |
-| "The gate missed it then. It refuses it now." | real | `CHANGELOG.md` (empty group refused), measurement doc |
-| Tool call `code_replace_in_files` with `old`, `new`, `regex` | illustrative | The parameter names are those of the tool. Which tool the agent used in that run is not recorded. |
-| The retry with `\(\)` and "applied" | illustrative | Not a recording. It follows the advice in the refusal text. |
+| "The gate missed it then. It refuses it now." | real | `CHANGELOG.md` (empty group refused), measurement document |
+| The retry with `\(\)` and "applied" | illustrative | It follows the advice in the refusal text. Not a recording. |
+| The file names in the index scene | illustrative | |
 
-fachwerk-mcp was being rebuilt when this was made. Check tool names and the refusal text again before publishing.
+Not in the video on purpose: the size of the tool descriptions (it changes with the rebuild of fachwerk-mcp) and the setup of ty.
+
+fachwerk-mcp was being rebuilt when this was made. Check tool names, the refusal text and the numbers again before publishing.
 
 ## Rebuild
 
@@ -27,28 +41,23 @@ Needs Chromium, Node 22 or newer (global `WebSocket`), Python 3.13 with `kokoro-
 ```sh
 python3 -m venv venv
 venv/bin/pip install kokoro-onnx imageio-ffmpeg
-# model files (Kokoro, Apache-2.0 according to the model card), not in git
+# model files (Kokoro, Apache-2.0 according to the model card), not in git; sha256 in models.sha256
 mkdir models
 B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-curl -L -o models/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx     # sha256 7d5df8ec...a6c5
-curl -L -o models/voices-v1.0.bin  $B/voices-v1.0.bin      # sha256 bca610b8...fbf7d
+curl -L -o models/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+curl -L -o models/voices-v1.0.bin  $B/voices-v1.0.bin
 
-venv/bin/python tts_segments.py af_heart 1.1 audio     # three wav files and durations.json
-python3 -I build_scene.py                              # scene.tpl.html + assets -> scene.html
-node render.mjs 10 24 frames                           # 240 png frames, about 1 minute
-FF=$(venv/bin/python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
-$FF -y -framerate 24 -i frames/f%04d.png -i audio/s1.wav -i audio/s2.wav -i audio/s3.wav \
-  -filter_complex "[1]adelay=200|200[a];[2]adelay=4250|4250[b];[3]adelay=5500|5500[c];[a][b][c]amix=inputs=3:normalize=0,aresample=44100,apad=whole_dur=10[aud]" \
-  -map 0:v -map "[aud]" -t 10 -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 160k -movflags +faststart out/teaser.mp4
+venv/bin/python tts_segments.py af_heart 1.0 audio      # wav files and durations.json
+python3 -I build_scene.py                               # timeline.json and scene.html
+node render.mjs $(python3 -c "import json;print(json.load(open('timeline.json'))['end'])") 24 frames
+venv/bin/python make_video.py frames explainer          # out/explainer.mp4 and .gif
 ```
 
-Full sha256 of the model files: see `models.sha256`.
-
-Timeline (seconds): speech 0.2 to 4.19, 4.25 to 5.42, 5.5 to 8.15. Stop sign at 5.45. End card from 8.95. All times are in `scene.tpl.html` (`CAPTIONS`, `botAt`, `render`).
+The timeline is computed from the length of the spoken segments plus the gaps and holds in `build_scene.py`. Change a sentence in `tts_segments.py` and the scenes follow.
 
 ## Notes
 
 - Downloads were made without a proxy.
 - `render.mjs` pauses all CSS animations and sets their time itself. The virtual time policy of Chromium stalled after about 24 frames.
-- The SVG displacement filter for the hand drawn borders was too slow; the borders are drawn once as jittered paths (`sketchEdges` in the scene).
-- The voice was not listened to by the author of the script (it was generated by an AI agent). Judge the sound yourself.
+- The SVG displacement filter for the hand drawn borders was too slow. The borders are drawn once as jittered paths (`sketchEdges` in the scene).
+- The voice was not listened to by the agent that generated the video. Judge the sound yourself.

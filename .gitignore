@@ -1,8 +1,9 @@
-venv/
-models/
-frames/
-chrome-profile/
-preview/
-t1/
-__pycache__/
+venv
+models
+frames
+chrome-profile
+preview
+t1
+__pycache__
 *.pyc
+render.log

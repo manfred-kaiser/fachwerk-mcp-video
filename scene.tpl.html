@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>fachwerk-mcp teaser</title>
+<title>fachwerk-mcp explainer</title>
 <style>
 /*ROBOT_CSS*/
 html, body { margin: 0; background: #0b1b36; }
@@ -15,9 +15,26 @@ html, body { margin: 0; background: #0b1b36; }
 .panel { position: absolute; }
 .edge { position: absolute; inset: 0; overflow: visible; } .edge svg { position: absolute; left: 0; top: 0; overflow: visible; }
 .inner { position: absolute; inset: 6px; border-radius: 3px; overflow: hidden; }
-#term { left: 40px; top: 46px; width: 800px; height: 476px; transform: rotate(-.7deg); --bg: #0d1424; }
-#termbar { height: 40px; background: #1d2a44; color: #9fb3d6; font: 600 19px "DejaVu Sans Mono", monospace; line-height: 40px; padding-left: 16px; }
+#viz, #term { left: 40px; top: 46px; width: 800px; height: 476px; transform: rotate(-.7deg); }
+#term { opacity: 0; }
+#idx { position: absolute; left: 0; top: 0; }
+#chart { position: absolute; inset: 0; opacity: 0; color: #e8eefc; }
+.grp { position: absolute; left: 22px; right: 22px; opacity: 0; }
+.grp h3 { margin: 0 0 6px; font: 800 25px "Liberation Sans", sans-serif; color: #f6b91d; }
+.row { position: relative; height: 42px; margin: 6px 0; }
+.row .lab { position: absolute; left: 0; top: 0; width: 196px; font: 700 21px/42px "Liberation Sans", sans-serif; color: #b7c3dd; }
+.row .bar { position: absolute; left: 206px; top: 5px; height: 24px; width: 0; border: 4px solid #07142b; border-radius: 6px; }
+.row .val { position: absolute; top: 0; font: 800 23px/42px "Liberation Sans", sans-serif; opacity: 0; white-space: nowrap; }
+.own .bar { background: #fc8181; } .with .bar { background: #68d391; }
+.own .val { color: #fc8181; } .with .val { color: #68d391; }
+#print { position: absolute; left: 22px; right: 22px; bottom: 8px; font: 600 18px/24px "Liberation Sans", sans-serif; color: #9fb3d6; opacity: 0; }
+#termbar { position: relative; height: 40px; background: #1d2a44; color: #9fb3d6; font: 600 19px "DejaVu Sans Mono", monospace; line-height: 40px; padding-left: 16px; }
 #termbar b { color: #f6b91d; }
+#recon { position: absolute; right: 16px; top: 0; font: 600 15px/40px "Liberation Sans", sans-serif; color: #7f93b8; }
+#stamp { position: absolute; left: 424px; top: 454px; width: 420px; padding: 8px 16px 10px; background: #fff; border: 5px solid #07142b; border-radius: 8px; box-shadow: 7px 7px 0 #07142b;
+  transform-origin: 50% 50%; opacity: 0; z-index: 7; text-align: center; }
+#stamp b { display: block; font: 900 36px/40px "Liberation Sans", sans-serif; color: #e53e3e; letter-spacing: 3px; }
+#stamp small { display: block; font: 700 19px/24px "Liberation Sans", sans-serif; color: #12284a; }
 #lines { position: absolute; left: 20px; top: 52px; right: 20px; font: 600 23px/33px "DejaVu Sans Mono", monospace; color: #e8eefc; white-space: pre; }
 .k { color: #7f93b8; } .v { color: #f6b91d; } .g { color: #68d391; } .r { color: #fc8181; }
 #ghost { position: absolute; left: 22px; right: 22px; top: 222px; height: 196px; padding: 14px 18px; border: 4px dashed #fc8181; border-radius: 10px; background: #1a1424;
@@ -30,13 +47,14 @@ html, body { margin: 0; background: #0b1b36; }
 #refuse { position: absolute; left: 22px; right: 22px; top: 222px; height: 196px; padding: 10px 18px; border: 5px solid #fc8181; border-radius: 10px; background: #2a1218; opacity: 0;
   font: 600 21px/29px "DejaVu Sans Mono", monospace; color: #ffe3e3; white-space: pre; }
 #refuse .head { color: #fc8181; font-weight: 800; font-size: 24px; }
-#botpanel { left: 880px; top: 46px; width: 360px; height: 476px; transform: rotate(.9deg); --bg: #f6b91d; }
+#refuse .hl { background: #f6b91d; color: #12284a; padding: 0 5px; border-radius: 4px; font-weight: 800; }
+#botpanel { left: 880px; top: 46px; width: 360px; height: 476px; transform: rotate(.9deg); }
 #botpanel .inner { background: radial-gradient(#e0a30f 2.2px, transparent 2.8px) 0 0 / 17px 17px, #f6b91d; }
 #robotwrap { position: absolute; left: 10px; top: 96px; width: 340px; height: 340px; }
 #robotwrap .app-bot { width: 340px; height: 340px; }
 #caption { position: absolute; left: 60px; top: 566px; width: 1160px; height: 112px; transform: rotate(-.4deg); opacity: 0; }
 #captext { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 28px;
-  font: 800 37px/42px "Liberation Sans", sans-serif; color: #12284a; }
+  font: 800 32px/38px "Liberation Sans", sans-serif; color: #12284a; }
 #sfx { position: absolute; left: 760px; top: 120px; font: italic 900 78px "Liberation Sans", sans-serif; color: #f6b91d; -webkit-text-stroke: 7px #07142b; paint-order: stroke fill;
   opacity: 0; transform-origin: 50% 50%; text-shadow: 6px 6px 0 #07142b; letter-spacing: 1px; z-index: 5; }
 #stop { position: absolute; left: 690px; top: 96px; width: 152px; height: 152px; opacity: 0; z-index: 6; transform-origin: 50% 50%; }
@@ -47,7 +65,7 @@ html, body { margin: 0; background: #0b1b36; }
 #endcard { position: absolute; inset: 0; opacity: 0; z-index: 20; background: radial-gradient(circle at 50% 30%, #2c5282 0%, #12284a 70%); text-align: center; }
 #endcard svg.icon { position: absolute; left: 560px; top: 70px; width: 160px; height: 160px; }
 #cmd { position: absolute; left: 0; right: 0; top: 270px; font: 800 66px "DejaVu Sans Mono", monospace; color: #f6b91d; }
-#fine { position: absolute; left: 0; right: 0; top: 400px; font: 600 29px/42px "Liberation Sans", sans-serif; color: #d6e2fb; }
+#fine { position: absolute; left: 0; right: 0; top: 390px; font: 600 29px/42px "Liberation Sans", sans-serif; color: #d6e2fb; }
 #fine b { color: #fff; }
 </style>
 </head>
@@ -55,8 +73,20 @@ html, body { margin: 0; background: #0b1b36; }
 <div id="stage">
   <div id="halftone"></div>
   <div id="shake">
+    <div class="panel" id="viz"><div class="edge" data-fill="#0d1424"></div><div class="inner">
+      <svg id="idx" width="788" height="464" viewBox="0 0 788 464"></svg>
+      <div id="chart">
+        <div class="grp" id="g1" style="top:14px"><h3>Find the callers of a function</h3>
+          <div class="row own"><span class="lab">own tools</span><span class="bar" id="b1o"></span><span class="val" id="v1o">5 to 6 turns</span></div>
+          <div class="row with"><span class="lab">with fachwerk-mcp</span><span class="bar" id="b1w"></span><span class="val" id="v1w">2 to 3 turns</span></div></div>
+        <div class="grp" id="g2" style="top:196px"><h3>Rename a function over three files</h3>
+          <div class="row own"><span class="lab">own tools</span><span class="bar" id="b2o"></span><span class="val" id="v2o">12 to 17.7 turns</span></div>
+          <div class="row with"><span class="lab">with fachwerk-mcp</span><span class="bar" id="b2w"></span><span class="val" id="v2w">4 to 5 turns</span></div></div>
+        <div id="print">Claude Code on ssh-mitm, 139 files, 2 to 3 runs per cell, every run solved. The bars end at the highest value of each range. No difference on a bug fix.</div>
+      </div>
+    </div></div>
     <div class="panel" id="term"><div class="edge" data-fill="#0d1424"></div><div class="inner">
-      <div id="termbar"><b>agent</b> &middot; fachwerk-mcp</div>
+      <div id="termbar"><b>agent</b> &middot; fachwerk-mcp<span id="recon">call reconstructed from the report</span></div>
       <div id="lines"></div>
       <div id="ghost"><small>would have been written:</small><div id="ghostcode">detect_deployment(os.environ)<u>()</u></div>
         <span class="chip red" id="chip1">ty: not-callable &times;2</span><span class="chip green" id="chip2">tests: passed &#10003;</span></div>
@@ -64,21 +94,24 @@ html, body { margin: 0; background: #0b1b36; }
     </div></div>
     <div class="panel" id="botpanel"><div class="edge" data-fill="#f6b91d"></div><div class="inner"><div id="robotwrap">/*ROBOT_SVG*/</div></div></div>
     <div class="panel" id="caption"><div class="edge" data-fill="#ffe9a6" data-stroke="#07142b" data-shadow="9"></div><div id="captext"></div></div>
+    <div id="stamp"><b>REAL SESSION</b><small>Claude Sonnet &middot; Claude Code &middot; ssh-mitm</small></div>
     <div id="sfx">KA-CHUNK!</div>
     <div id="stop"><div class="oct"></div><div class="oct2"></div><div class="oct3"></div><span>STOP</span></div>
   </div>
   <div id="endcard">
     /*ICON_SVG*/
     <div id="cmd">uvx fachwerk-mcp init</div>
-    <div id="fine"><b>A real agent mistake</b> (Claude Sonnet, measurement run on ssh-mitm).<br>The gate missed it then. It refuses it now.</div>
+    <div id="fine"><b>Python only. Beta. Runs locally.</b><br>The mistake in the middle was real (Claude Sonnet, measurement run on ssh-mitm).<br>The gate missed it then. It refuses it now.</div>
   </div>
 </div>
 <script>
+const T = /*TIMELINE*/;
 const $ = (id) => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOutBack = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const easeInOut = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
+// ---------------------------------------------------------------- robot
 const BOT = document.querySelector("#robotwrap svg");
 let botKey = "";
 function setBot(state, aim) {
@@ -88,48 +121,16 @@ function setBot(state, aim) {
   BOT.setAttribute("class", `app-bot app-bot-mittel bot-state-${state} talk-m bot-aim-${aim}`);
 }
 function botAt(t) {
-  if (t < 2.3) return ["think", 12];
-  if (t < 3.2) return ["point", 12];
-  if (t < 5.45) return ["confused", 12];
-  if (t < 8.15) return ["alert", 12];
+  if (t < T.a1 + 1.4) return ["greet", 12];
+  if (t < T.a2) return ["point", 12];
+  if (t < T.a3) return ["idle", 12];
+  if (t < T.b1) return ["happy", 12];
+  if (t < T.b1 + 3.0) return ["think", 12];
+  if (t < T.b1 + 3.9) return ["point", 12];
+  if (t < T.b4 - 0.05) return ["confused", 12];
+  if (t < T.b5) return ["alert", 12];
   return ["happy", 12];
 }
-
-const CAPTIONS = [
-  [0.2, 4.19, "A real agent mistake: a regex left old parentheses behind."],
-  [4.25, 5.42, "The tests still passed."],
-  [5.5, 8.15, "Now the gate refuses it before anything is written."],
-  [8.2, 8.95, "With escaped parentheses it goes through."],
-];
-
-const CALL = [
-  [0.25, 50, '<span class="g">&#9679;</span> code_replace_in_files'],
-  [0.70, 44, '  <span class="k">old</span>    <span class="v">detect_deployment()</span>'],
-  [1.25, 44, '  <span class="k">new</span>    <span class="v">detect_deployment(os.environ)</span>'],
-  [1.80, 44, '  <span class="k">regex</span>  <span class="v">true</span>'],
-];
-const CALL_FIXED_PATTERN = '  <span class="k">old</span>    <span class="g">detect_deployment\\(\\)</span>';
-
-function typed(html, n) {
-  // reveal n visible characters of an html string (tags are kept whole)
-  let out = "", seen = 0, i = 0;
-  while (i < html.length && seen < n) {
-    if (html[i] === "<") { const j = html.indexOf(">", i); out += html.slice(i, j + 1); i = j + 1; continue; }
-    if (html[i] === "&") { const j = html.indexOf(";", i); out += html.slice(i, j + 1); i = j + 1; seen += 1; continue; }
-    out += html[i]; i += 1; seen += 1;
-  }
-  const open = (out.match(/<span/g) || []).length - (out.match(/<\/span>/g) || []).length;
-  return out + "</span>".repeat(Math.max(0, open));
-}
-
-const REFUSE = [
-  '<span class="head">&#10006; Nothing was written</span>',
-  "The pattern contains an empty group `()`, which",
-  "matches nothing: the parentheses of a call are not",
-  "matched, the text before them is. Write literal",
-  "parentheses as `\\(\\)`. Nothing was written.",
-];
-
 function driveAnimations(t) {
   // every css animation or transition is paused and set to the time since it first appeared
   document.getAnimations().forEach((a) => {
@@ -139,84 +140,191 @@ function driveAnimations(t) {
   });
 }
 
-function render(t) {
-  // robot
-  const [st, aim] = botAt(t);
-  setBot(st, aim);
-  driveAnimations(t);
+// ---------------------------------------------------------------- index scene (files become an index)
+const FILES = ["state.py", "cli.py", "server.py", "utils.py", "auth.py", "session.py", "config.py", "proxy.py", "logger.py", "plugins.py"];
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const CARDS = FILES.map((name) => ({ name, x: 60 + rnd() * 560, y: 30 + rnd() * 340, r: (rnd() - 0.5) * 36 }));
+const HOUSE = { s: 4.4, tx: 182.8, ty: 18.6 };
+const BEAMS = ["M12 46L48 15L84 46", "M22 46V82H74V46", "M48 15V82", "M22 82L48 64L74 82", "M22 46L48 64L74 46"];
+const NODES = [[48, 15, 6], [22, 46, 5], [74, 46, 5], [48, 64, 6]];
+const TAGS = [["class", 420, 56], ["function", 84, 196], ["method", 536, 196]];
+(function buildIndex() {
+  let s = "";
+  CARDS.forEach((c, i) => {
+    s += `<g id="card${i}"><rect width="104" height="70" rx="8" fill="#1d2a44" stroke="#7f93b8" stroke-width="3"/>` +
+      `<text x="52" y="27" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="15" fill="#e8eefc">${c.name}</text>` +
+      `<path d="M14 42H90M14 52H74M14 62H84" stroke="#4a5d86" stroke-width="3" stroke-linecap="round"/></g>`;
+  });
+  s += `<g id="house" transform="translate(${HOUSE.tx} ${HOUSE.ty}) scale(${HOUSE.s})">`;
+  BEAMS.forEach((d, i) => { s += `<path id="beam${i}" d="${d}" pathLength="1" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`; });
+  NODES.forEach(([x, y, r], i) => { s += `<circle id="node${i}" cx="${x}" cy="${y}" r="${r}" fill="#f6b91d" stroke="#12284a" stroke-width="2.2" opacity="0"/>`; });
+  s += `</g>`;
+  TAGS.forEach(([text, x, y], i) => {
+    const w = 26 + text.length * 14;
+    s += `<g id="tag${i}" opacity="0"><rect x="${x}" y="${y}" width="${w}" height="40" rx="10" fill="#f6b91d" stroke="#07142b" stroke-width="4"/>` +
+      `<text x="${x + w / 2}" y="${y + 28}" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-weight="800" font-size="23" fill="#12284a">${text}</text></g>`;
+  });
+  $("idx").innerHTML = s;
+})();
 
-  // screen shake after the stop sign hits
+function indexScene(t) {
+  const a = t - T.a1;
+  CARDS.forEach((c, i) => {
+    const p = easeInOut(clamp((a - 0.6 - i * 0.04) / 1.5));
+    const x = c.x + (394 - 52 - c.x) * p, y = c.y + (232 - 35 - c.y) * p, sc = 1 - 0.92 * p, r = c.r * (1 - p);
+    const el = $("card" + i);
+    el.setAttribute("transform", `translate(${x + 52} ${y + 35}) rotate(${r}) scale(${sc}) translate(-52 -35)`);
+    el.setAttribute("opacity", String(1 - clamp((a - 1.7 - i * 0.03) / 0.35)));
+  });
+  BEAMS.forEach((_, i) => {
+    const p = clamp((a - 1.7 - i * 0.3) / 0.55);
+    const el = $("beam" + i);
+    el.setAttribute("stroke-dashoffset", String(1 - p));
+    el.setAttribute("opacity", p > 0 ? "1" : "0");
+  });
+  NODES.forEach((n, i) => {
+    const p = clamp((a - 3.2 - i * 0.22) / 0.25);
+    const el = $("node" + i);
+    el.setAttribute("opacity", p > 0 ? "1" : "0");
+    el.setAttribute("r", String(n[2] * easeOutBack(p)));
+  });
+  TAGS.forEach(([_t, x, y], i) => {
+    const p = clamp((a - 3.9 - i * 0.35) / 0.25);
+    const el = $("tag" + i);
+    el.setAttribute("opacity", String(p));
+    el.setAttribute("transform", `translate(0 ${(1 - p) * 14})`);
+  });
+}
+
+// ---------------------------------------------------------------- numbers scene
+const SCALE = 340 / 18;
+function bar(id, vid, value, t0, dur, t) {
+  const p = easeInOut(clamp((t - t0) / dur));
+  $(id).style.width = value * SCALE * p + "px";
+  const v = $(vid);
+  v.style.left = 206 + 8 + value * SCALE * p + 12 + "px";
+  v.style.opacity = String(clamp((t - t0 - dur + 0.1) / 0.25));
+}
+function chartScene(t) {
+  $("idx").style.opacity = String(1 - clamp((t - (T.a2 - 0.35)) / 0.35));
+  $("chart").style.opacity = String(clamp((t - (T.a2 - 0.35)) / 0.35));
+  $("g1").style.opacity = String(clamp((t - (T.a2 - 0.1)) / 0.3));
+  bar("b1o", "v1o", 6, T.a2 + 0.3, 1.0, t);
+  bar("b1w", "v1w", 3, T.a2 + 0.9, 1.0, t);
+  $("g2").style.opacity = String(clamp((t - (T.a3 - 0.2)) / 0.3));
+  bar("b2o", "v2o", 17.7, T.a3 + 0.3, 1.4, t);
+  bar("b2w", "v2w", 5, T.a3 + 1.4, 1.2, t);
+  $("print").style.opacity = String(clamp((t - (T.a3 + 0.8)) / 0.4));
+}
+
+// ---------------------------------------------------------------- gate scene (terminal)
+const CALL = [
+  [0.0, 44, '<span class="g">&#9679;</span> code_replace_in_files'],
+  [0.8, 44, '  <span class="k">old</span>    <span class="v">detect_deployment()</span>'],
+  [1.7, 44, '  <span class="k">new</span>    <span class="v">detect_deployment(os.environ)</span>'],
+  [2.5, 44, '  <span class="k">regex</span>  <span class="v">true</span>'],
+];
+const CALL_FIXED_OLD = '  <span class="k">old</span>    <span class="g">detect_deployment\\(\\)</span>';
+const REFUSE = [
+  '<span class="head">&#10006; Nothing was written</span>',
+  'The pattern contains an <span class="hl">empty group `()`</span>, which',
+  "matches nothing: the parentheses of a call are not",
+  "matched, the text before them is. Write literal",
+  'parentheses as <span class="hl">`\\(\\)`</span>. Nothing was written.',
+];
+function typed(html, n) {
+  // reveal n visible characters of an html string (tags and entities are kept whole)
+  let out = "", seen = 0, i = 0;
+  while (i < html.length && seen < n) {
+    if (html[i] === "<") { const j = html.indexOf(">", i); out += html.slice(i, j + 1); i = j + 1; continue; }
+    if (html[i] === "&") { const j = html.indexOf(";", i); out += html.slice(i, j + 1); i = j + 1; seen += 1; continue; }
+    out += html[i]; i += 1; seen += 1;
+  }
+  const open = (out.match(/<span/g) || []).length - (out.match(/<\/span>/g) || []).length;
+  return out + "</span>".repeat(Math.max(0, open));
+}
+function gateScene(t) {
+  const b1 = T.b1;
+  let html = "";
+  if (t < T.b5) {
+    CALL.forEach(([d0, cps, line]) => {
+      if (t >= b1 + d0) html += typed(line, Math.floor(clamp((t - b1 - d0) * cps, 0, 999))) + "\n";
+    });
+    if (t >= b1 + 3.3 && t < T.b4 - 0.05 && Math.floor(t * 3) % 2 === 0) html += '<span class="k">&#9608;</span>';
+  } else {
+    html += CALL[0][2] + "\n" + CALL_FIXED_OLD + "\n" + CALL[2][2] + "\n" + CALL[3][2] + "\n";
+    if (t >= T.b5 + 0.9) html += '\n<span class="g">&#10003; applied</span>';
+  }
+  $("lines").innerHTML = html;
+
+  const gStart = T.b2b + 0.5;
+  const gin = clamp((t - gStart) / 0.25), gout = clamp((t - T.b4) / 0.1);
+  const g = $("ghost");
+  g.style.opacity = String(gin * (1 - gout));
+  g.style.transform = `scale(${0.85 + 0.15 * easeOutBack(gin)})`;
+  const c1 = clamp((t - (T.b2b + 1.5)) / 0.2), c2 = clamp((t - (T.b3 + 0.15)) / 0.2);
+  $("chip1").style.opacity = String(c1); $("chip1").style.transform = `scale(${easeOutBack(c1)})`;
+  $("chip2").style.opacity = String(c2); $("chip2").style.transform = `scale(${easeOutBack(c2)})`;
+
+  const r = $("refuse");
+  r.style.opacity = String(clamp((t - (T.b4 + 0.05)) / 0.12) * (1 - clamp((t - T.b5) / 0.12)));
+  const shown = Math.min(REFUSE.length, Math.max(0, Math.floor((t - (T.b4 + 0.1)) / 0.28) + 1));
+  r.innerHTML = REFUSE.slice(0, shown).join("\n");
+
+  const sg = $("stop");
+  const s = clamp((t - (T.b4 - 0.05)) / 0.17), sOut = clamp((t - T.b5) / 0.15);
+  sg.style.opacity = String(t >= T.b4 - 0.05 ? 1 - sOut : 0);
+  sg.style.transform = `scale(${2.4 - 1.4 * easeOutBack(s)}) rotate(${-9 * s}deg)`;
+
+  const k = clamp((t - (b1 + 3.0)) / 0.16), kOut = clamp((t - (b1 + 3.7)) / 0.2);
+  $("sfx").style.opacity = String(t >= b1 + 3.0 ? 1 - kOut : 0);
+  $("sfx").style.transform = `rotate(-9deg) scale(${0.4 + 0.6 * easeOutBack(k)})`;
+
   const shake = $("shake");
-  const dt = t - 5.45;
+  const dt = t - (T.b4 - 0.05);
   if (dt > 0 && dt < 0.4) {
     const a = (1 - dt / 0.4) * 9;
     shake.style.transform = `translate(${Math.sin(dt * 90) * a}px, ${Math.cos(dt * 77) * a}px)`;
   } else shake.style.transform = "none";
-
-  // terminal lines
-  let html = "";
-  if (t < 8.15) {
-    CALL.forEach(([t0, cps, line]) => {
-      const n = Math.floor(clamp((t - t0) * cps, 0, 999));
-      if (t >= t0) html += typed(line, n) + "\n";
-    });
-    if (t >= 2.4 && t < 5.45 && Math.floor(t * 3) % 2 === 0) html += '<span class="k">&#9608;</span>';
-  } else {
-    html += CALL[0][2] + "\n" + CALL_FIXED_PATTERN + "\n" + CALL[2][2] + "\n" + CALL[3][2] + "\n";
-    if (t >= 8.4) html += '\n<span class="g">&#10003; applied</span>';
-  }
-  $("lines").innerHTML = html;
-
-  // ghost (what would have been written)
-  const g = $("ghost");
-  const gin = clamp((t - 3.2) / 0.25);
-  const gout = clamp((t - 5.5) / 0.1);
-  g.style.opacity = String(gin * (1 - gout));
-  g.style.transform = `scale(${0.85 + 0.15 * easeOutBack(gin)})`;
-  const c1 = clamp((t - 3.55) / 0.2), c2 = clamp((t - 4.35) / 0.2);
-  $("chip1").style.opacity = String(c1); $("chip1").style.transform = `scale(${easeOutBack(c1)})`;
-  $("chip2").style.opacity = String(c2); $("chip2").style.transform = `scale(${easeOutBack(c2)})`;
-
-  // refusal text
-  const r = $("refuse");
-  const rin = clamp((t - 5.55) / 0.12);
-  r.style.opacity = String(rin * (1 - clamp((t - 8.15) / 0.12)));
-  const shown = Math.min(REFUSE.length, Math.max(0, Math.floor((t - 5.6) / 0.42) + 1));
-  r.innerHTML = REFUSE.slice(0, shown).join("\n");
-
-  // stop sign
-  const sg = $("stop");
-  const s = clamp((t - 5.45) / 0.17);
-  const sOut = clamp((t - 8.15) / 0.15);
-  sg.style.opacity = String(t >= 5.45 ? 1 - sOut : 0);
-  sg.style.transform = `scale(${2.4 - 1.4 * easeOutBack(s)}) rotate(${-9 * s}deg)`;
-
-  // sfx
-  const k = clamp((t - 2.3) / 0.16), kOut = clamp((t - 3.0) / 0.2);
-  $("sfx").style.opacity = String(t >= 2.3 ? 1 - kOut : 0);
-  $("sfx").style.transform = `rotate(-9deg) scale(${0.4 + 0.6 * easeOutBack(k)})`;
-
-  // caption
-  const cap = CAPTIONS.find(([a, b]) => t >= a && t <= b);
-  const capEl = $("caption");
-  if (cap) { $("captext").textContent = cap[2]; const p = clamp((t - cap[0]) / 0.12); capEl.style.opacity = String(p); capEl.style.transform = `rotate(-.4deg) translateY(${(1 - p) * 16}px)`; }
-  else capEl.style.opacity = "0";
-
-  // end card
-  $("endcard").style.opacity = String(clamp((t - 8.95) / 0.25));
 }
 
-// hand drawn frames: a closed path along the rectangle with small seeded jitter, drawn once
+// ---------------------------------------------------------------- captions (the text stays during the pauses)
+const CAPTIONS = [
+  ["a1", "fachwerk-mcp gives your coding agent an index of your Python project."],
+  ["a2", "Callers: two or three turns instead of five or six."],
+  ["a3", "A rename over three files: four or five instead of twelve to eighteen."],
+  ["b1", "Every change is checked before it is written."],
+  ["b2", "This mistake was made by a real LLM, in a real session."],
+  ["b2b", "A regex left old parentheses behind."],
+  ["b3", "The tests still passed."],
+  ["b4", "Now the gate refuses it."],
+  ["b5", "Escape the parentheses, and it goes through."],
+  ["a4", "Python only, and still in beta."],
+];
+let lastCaption = -1;
+function captions(t) {
+  let idx = -1;
+  CAPTIONS.forEach(([name], i) => { if (t >= T[name]) idx = i; });
+  const capEl = $("caption");
+  if (idx < 0 || t >= T.z - 0.3) { capEl.style.opacity = "0"; return; }
+  if (idx !== lastCaption) { $("captext").textContent = CAPTIONS[idx][1]; lastCaption = idx; }
+  const p = clamp((t - T[CAPTIONS[idx][0]]) / 0.12);
+  capEl.style.opacity = String(p);
+  capEl.style.transform = `rotate(-.4deg) translateY(${(1 - p) * 16}px)`;
+}
+
+// ---------------------------------------------------------------- frames drawn by hand
 function sketchEdges() {
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let sd = 7;
+  const rnd2 = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   document.querySelectorAll(".edge").forEach((el) => {
     const w = el.parentElement.offsetWidth, h = el.parentElement.offsetHeight, j = 2.6, step = 70;
     const pts = [];
     const side = (x0, y0, x1, y1, nx, ny) => {
       const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / step));
       for (let i = 0; i < n; i++) {
-        const f = i / n, o = (rnd() - 0.5) * 2 * j;
+        const f = i / n, o = (rnd2() - 0.5) * 2 * j;
         pts.push([x0 + (x1 - x0) * f + nx * o, y0 + (y1 - y0) * f + ny * o]);
       }
     };
@@ -228,6 +336,48 @@ function sketchEdges() {
   });
 }
 sketchEdges();
+
+// ---------------------------------------------------------------- robot motion and stamp
+function hop(t, t0) {
+  const h = t - t0;
+  return h > 0 && h < 0.7 ? Math.abs(Math.sin((h / 0.7) * Math.PI * 2)) * 22 * (1 - h / 0.7) : 0;
+}
+function robotMotion(t) {
+  let dx = (1 - easeOutBack(clamp((t - 0.1) / 0.7))) * 130;   // comes in from the right
+  let dy = Math.sin(t * 2.2) * 4;                                // gentle sway
+  let rot = 0;
+  const k = t - (T.b1 + 3.0);                                    // jolt when the button is pressed
+  if (k > 0 && k < 0.4) dy -= Math.sin((k / 0.4) * Math.PI) * 18;
+  const s = t - (T.b4 - 0.05);                                   // recoil when the stop sign hits
+  if (s > 0 && s < 0.5) { dx += (1 - s / 0.5) * 26 * Math.cos(s * 40); rot = (1 - s / 0.5) * 5 * Math.sin(s * 30); }
+  dy -= hop(t, T.a3 + 1.2) + hop(t, T.b5 + 0.2);
+  $("robotwrap").style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+}
+function stamp(t) {
+  const p = clamp((t - T.b2) / 0.2), out = clamp((t - (T.a4 - 0.1)) / 0.3);
+  const el = $("stamp");
+  el.style.opacity = String(t >= T.b2 ? 1 - out : 0);
+  el.style.transform = `rotate(-5deg) scale(${2.3 - 1.3 * easeOutBack(p)})`;
+}
+
+// ---------------------------------------------------------------- one frame
+function render(t) {
+  const [st, aim] = botAt(t);
+  setBot(st, aim);
+  driveAnimations(t);
+
+  // the left panel changes from the index and the numbers to the terminal
+  const sw = clamp((t - (T.b1 - 0.6)) / 0.5);
+  $("viz").style.opacity = String(1 - sw);
+  $("term").style.opacity = String(sw);
+  indexScene(t);
+  chartScene(t);
+  gateScene(t);
+  captions(t);
+  robotMotion(t);
+  stamp(t);
+  $("endcard").style.opacity = String(clamp((t - (T.z - 0.3)) / 0.3));
+}
 render(0);
 </script>
 </body>

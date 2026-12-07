@@ -1,1 +1,31 @@
-{"rate": 24000, "durations": {"s1": 3.989, "s2": 1.173, "s3": 2.645}}
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "rate": 24000,
+  "texts": {
+    "a1": "fachwerk M C P gives your coding agent an index of your Python project.",
+    "a2": "Callers: two or three turns instead of five or six.",
+    "a3": "A rename over three files: four or five instead of twelve to eighteen.",
+    "a4": "Python only, and still in beta.",
+    "b1": "Every change is checked before it is written.",
+    "b2": "This mistake was made by a real LLM, in a real session.",
+    "b2b": "A regex left old parentheses behind.",
+    "b3": "The tests still passed.",
+    "b4": "Now the gate refuses it.",
+    "b5": "Escape the parentheses, and it goes through.",
+    "z": "To try it: u v x, fachwerk M C P, init."
+  },
+  "durations": {
+    "a1": 4.928,
+    "a2": 2.923,
+    "a3": 4.224,
+    "a4": 2.069,
+    "b1": 2.304,
+    "b2": 3.648,
+    "b2b": 2.368,
+    "b3": 1.323,
+    "b4": 1.557,
+    "b5": 2.453,
+    "z": 3.157
+  }
+}
