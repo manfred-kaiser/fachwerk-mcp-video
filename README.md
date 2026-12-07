@@ -2,7 +2,7 @@
 
 A comic explainer video for [fachwerk-mcp](https://github.com/manfred-kaiser/fachwerk-mcp), about 90 seconds, English, with a narrator.
 
-[![fachwerk-mcp explainer video](https://github.com/manfred-kaiser/fachwerk-mcp-video/releases/latest/download/explainer.gif)](https://github.com/manfred-kaiser/fachwerk-mcp-video/releases/latest/download/explainer.mp4)
+[![fachwerk-mcp explainer video](out/explainer.gif)](https://github.com/manfred-kaiser/fachwerk-mcp-video/releases/latest/download/explainer.mp4)
 
 The animation above has no sound. [Download the video with sound (mp4)](https://github.com/manfred-kaiser/fachwerk-mcp-video/releases/latest/download/explainer.mp4).
 
@@ -89,7 +89,7 @@ The timeline is computed from the length of the spoken segments plus the gaps an
 gh release create v1.1.0 out/explainer.mp4 out/explainer.gif out/poster.png --title "Explainer video v1.1.0" --notes "What changed"
 ```
 
-The links with `releases/latest/download/<file>` keep working for the newest release, so the README of fachwerk-mcp needs no change. PyPI shows the README of a package only after the next upload of a version.
+The links with `releases/latest/download/<file>` keep working for the newest release. Release files are served as `application/octet-stream`; an image in a README that is shown on PyPI must come from `raw.githubusercontent.com` (type `image/png`), for example `https://raw.githubusercontent.com/manfred-kaiser/fachwerk-mcp-video/main/out/poster.png`. PyPI removes the `<video>` element and shows a README only after the next upload of a version.
 
 ## Notes
 
