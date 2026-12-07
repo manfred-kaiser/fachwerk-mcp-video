@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fachwerk-mcp teaser</title>
+<style>
+:root{--bs-body-bg:#fff;--bs-primary:#1b3a6e;--bs-danger:#c4413c;--bs-success:#26774b;}
+.card-img,.card-img-top,.card-img-bottom{width:100%}
+.card-img,.card-img-bottom{border-bottom-right-radius:var(--bs-card-inner-border-radius);border-bottom-left-radius:var(--bs-card-inner-border-radius)}
+@media(min-width: 576px){.card-group>.card:not(:last-child)>.card-img-bottom,.card-group>.card:not(:last-child)>.card-footer{border-bottom-right-radius:0}.card-group>.card:not(:first-child)>.card-img-bottom,.card-group>.card:not(:first-child)>.card-footer{border-bottom-left-radius:0}}
+.bs-tooltip-bottom .tooltip-arrow,.bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow{top:calc(-1*var(--bs-tooltip-arrow-height))}
+.bs-tooltip-bottom .tooltip-arrow::before,.bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before{bottom:-1px;border-width:0 calc(var(--bs-tooltip-arrow-width)*.5) var(--bs-tooltip-arrow-height);border-bottom-color:var(--bs-tooltip-bg)}
+.bs-popover-bottom>.popover-arrow,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow{top:calc(-1*(var(--bs-popover-arrow-height)) - var(--bs-popover-border-width))}
+.bs-popover-bottom>.popover-arrow::before,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::before,.bs-popover-bottom>.popover-arrow::after,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::after{border-width:0 calc(var(--bs-popover-arrow-width)*.5) var(--bs-popover-arrow-height)}
+.bs-popover-bottom>.popover-arrow::before,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::before{top:0;border-bottom-color:var(--bs-popover-arrow-border)}
+.bs-popover-bottom>.popover-arrow::after,.bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::after{top:var(--bs-popover-border-width);border-bottom-color:var(--bs-popover-bg)}
+.bs-popover-bottom .popover-header::before,.bs-popover-auto[data-popper-placement^=bottom] .popover-header::before{position:absolute;top:0;left:50%;display:block;width:var(--bs-popover-arrow-width);margin-left:calc(-0.5*var(--bs-popover-arrow-width));content:"";border-bottom:var(--bs-popover-border-width) solid var(--bs-popover-header-bg)}
+@media(max-width: 575.98px){.offcanvas-sm.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
+@media(max-width: 767.98px){.offcanvas-md.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
+@media(max-width: 991.98px){.offcanvas-lg.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
+@media(max-width: 1199.98px){.offcanvas-xl.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
+@media(max-width: 1399.98px){.offcanvas-xxl.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}}
+.offcanvas.offcanvas-bottom{right:0;left:0;height:var(--bs-offcanvas-height);max-height:100%;border-top:var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);transform:translateY(100%)}
+.fixed-bottom{position:fixed;right:0;bottom:0;left:0;z-index:1030}
+.sticky-bottom{position:sticky;bottom:0;z-index:1020}
+@media(min-width: 576px){.sticky-sm-bottom{position:sticky;bottom:0;z-index:1020}}
+@media(min-width: 768px){.sticky-md-bottom{position:sticky;bottom:0;z-index:1020}}
+@media(min-width: 992px){.sticky-lg-bottom{position:sticky;bottom:0;z-index:1020}}
+@media(min-width: 1200px){.sticky-xl-bottom{position:sticky;bottom:0;z-index:1020}}
+@media(min-width: 1400px){.sticky-xxl-bottom{position:sticky;bottom:0;z-index:1020}}
+.align-bottom{vertical-align:bottom !important}
+.align-text-bottom{vertical-align:text-bottom !important}
+.bottom-0{bottom:0 !important}
+.bottom-50{bottom:50% !important}
+.bottom-100{bottom:100% !important}
+.border-bottom{border-bottom:var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important}
+.border-bottom-0{border-bottom:0 !important}
+.rounded-bottom{border-bottom-right-radius:var(--bs-border-radius) !important;border-bottom-left-radius:var(--bs-border-radius) !important}
+.rounded-bottom-0{border-bottom-right-radius:0 !important;border-bottom-left-radius:0 !important}
+.rounded-bottom-1{border-bottom-right-radius:var(--bs-border-radius-sm) !important;border-bottom-left-radius:var(--bs-border-radius-sm) !important}
+.rounded-bottom-2{border-bottom-right-radius:var(--bs-border-radius) !important;border-bottom-left-radius:var(--bs-border-radius) !important}
+.rounded-bottom-3{border-bottom-right-radius:var(--bs-border-radius-lg) !important;border-bottom-left-radius:var(--bs-border-radius-lg) !important}
+.rounded-bottom-4{border-bottom-right-radius:var(--bs-border-radius-xl) !important;border-bottom-left-radius:var(--bs-border-radius-xl) !important}
+.rounded-bottom-5{border-bottom-right-radius:var(--bs-border-radius-xxl) !important;border-bottom-left-radius:var(--bs-border-radius-xxl) !important}
+.rounded-bottom-circle{border-bottom-right-radius:50% !important;border-bottom-left-radius:50% !important}
+.rounded-bottom-pill{border-bottom-right-radius:var(--bs-border-radius-pill) !important;border-bottom-left-radius:var(--bs-border-radius-pill) !important}
+.fa-robot{--fa:""}
+:root{--app-bot-head: var(--bs-body-bg);--app-bot-head-shade: #d9e0ef;--app-bot-body-shade: #d9e0ef;--app-bot-arm: #e3e8f3;--app-bot-arm-shade: #b9c4dc;--app-bot-joint: #b9c4dc;--app-bot-seam: #b9c4dc;--app-bot-ring: #d9e0ef;--app-bot-line: var(--bs-primary);--app-bot-band: var(--bs-primary);--app-bot-pad: var(--bs-primary);--app-bot-pad-in: #3b69b8;--app-bot-visor: #0f2142;--app-bot-eye: #34d3a0;--app-bot-glint: #ffffff;--app-bot-antenna: #2f6fc1;--app-bot-stalk: var(--bs-primary);--app-bot-chest: #f08a24;--app-bot-alert: var(--bs-danger);--app-bot-success: var(--bs-success);--app-bot-shadow: #0b1b36;--app-bot-shadow-opacity: 0.14}
+[data-bs-theme=dark]{--app-bot-head: #e6ebf5;--app-bot-head-shade: #b9c4dc;--app-bot-body-shade: #b9c4dc;--app-bot-arm: #cfd8ea;--app-bot-arm-shade: #9aa9c7;--app-bot-joint: #9aa9c7;--app-bot-seam: #9aa9c7;--app-bot-ring: #b9c4dc;--app-bot-line: #0b1b36;--app-bot-band: #3b69b8;--app-bot-pad: #3b69b8;--app-bot-pad-in: #7aa6e6;--app-bot-visor: #0b1220;--app-bot-eye: #4fe3b0;--app-bot-antenna: #5890d6;--app-bot-stalk: #aab8d4;--app-bot-chest: #f2a23a;--app-bot-alert: var(--bs-danger);--app-bot-success: var(--bs-success);--app-bot-shadow: #000000;--app-bot-shadow-opacity: 0.45}
+assistant-bot{display:inline-block;line-height:0}
+.app-bot{display:block;height:auto;aspect-ratio:1;overflow:visible}
+.app-bot-klein{width:4rem}
+.app-bot-mittel{width:8rem}
+.app-bot-gross{width:12rem}
+.app-bot-launcher{width:2rem;aspect-ratio:148/126}
+.app-bot-launcher-sm{width:1.5rem}
+.app-bot .bot-o{fill:none;stroke:var(--app-bot-line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.app-bot .bot-o2{stroke:var(--app-bot-line);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.app-bot .bot-thick{stroke-width:5}
+.app-bot .bot-shadow{fill:var(--app-bot-shadow);opacity:var(--app-bot-shadow-opacity)}
+.app-bot .bot-floorlight{fill:var(--app-bot-chest);opacity:.4}
+.app-bot .bot-head,.app-bot .bot-body{fill:var(--app-bot-head)}
+.app-bot .bot-head-shade,.app-bot .bot-body-shade{fill:var(--app-bot-head-shade)}
+.app-bot .bot-body-shade{fill:var(--app-bot-body-shade)}
+.app-bot .bot-band{fill:var(--app-bot-band)}
+.app-bot .bot-slit{fill:var(--app-bot-eye)}
+.app-bot .bot-seam{fill:none;stroke:var(--app-bot-seam);stroke-width:2;stroke-linecap:round}
+.app-bot .bot-joint{fill:var(--app-bot-joint)}
+.app-bot .bot-pad{fill:var(--app-bot-pad)}
+.app-bot .bot-padin{fill:var(--app-bot-pad-in)}
+.app-bot .bot-ring{fill:var(--app-bot-ring)}
+.app-bot .bot-chest{fill:var(--app-bot-chest);transition:fill .3s ease}
+.app-bot .bot-stalk{fill:none;stroke:var(--app-bot-stalk);stroke-width:3;stroke-linecap:round}
+.app-bot .bot-stalk.bot-thick{stroke-width:5}
+.app-bot .bot-antenna{fill:var(--app-bot-antenna);transition:fill .3s ease}
+.app-bot .bot-halo{fill:var(--app-bot-antenna);opacity:0;transition:opacity .3s ease,fill .3s ease}
+.app-bot .bot-chest-halo{fill:var(--app-bot-success);opacity:0;transition:opacity .3s ease}
+.app-bot .bot-visor{fill:var(--app-bot-visor)}
+.app-bot .bot-glint{fill:var(--app-bot-glint);opacity:.07}
+.app-bot .bot-eye,.app-bot .bot-mouth-fill{fill:var(--app-bot-eye)}
+.app-bot .bot-spark{fill:var(--app-bot-glint);opacity:.85}
+.app-bot .bot-eye-line{fill:none;stroke:var(--app-bot-eye);stroke-width:2.8;stroke-linecap:round}
+.app-bot .bot-eye-line-w{stroke-width:4.5}
+.app-bot .bot-mouth{fill:none;stroke:var(--app-bot-eye);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.app-bot .bot-arm-edge{fill:none;stroke:var(--app-bot-line);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.app-bot .bot-arm-fill{fill:none;stroke:var(--app-bot-arm);stroke-width:10.5;stroke-linecap:round;stroke-linejoin:round}
+.app-bot .bot-hand,.app-bot .bot-finger{fill:var(--app-bot-arm);stroke:var(--app-bot-line);stroke-width:2.4;stroke-linejoin:round}
+.app-bot .bot-crease{fill:none;stroke:var(--app-bot-arm-shade);stroke-width:2;stroke-linecap:round}
+.app-bot .bot-dot,.app-bot .bot-q-dot{fill:var(--app-bot-antenna)}
+.app-bot .bot-q-line,.app-bot .bot-z{fill:none;stroke:var(--app-bot-antenna);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.app-bot .bot-z{stroke-width:3.4}
+.app-bot .bot-eyes,.app-bot .bot-mouth,.app-bot .bot-mouth-fill,.app-bot .bot-reach,.app-bot .bot-chin,.app-bot .bot-dots,.app-bot .bot-q,.app-bot .bot-zzz{opacity:0;transition:opacity .25s ease}
+.app-bot .bot-arm{transform:rotate(0deg);transition:opacity .25s ease,transform .35s ease}
+.app-bot .bot-reach{transform:rotate(var(--bot-aim, 90deg));transition:opacity .25s ease,transform .35s ease}
+.app-bot .bot-arm-l,.app-bot .bot-reach-l{transform-origin:66px 140px}
+.app-bot .bot-arm-r,.app-bot .bot-reach-r{transform-origin:134px 140px}
+.app-bot .bot-head-g{transform:rotate(0deg);transform-origin:100px 120px;transition:transform .35s ease}
+.app-bot .bot-float{transform:translateY(0);transition:transform .35s ease}
+.app-bot .bot-blink{transform:scaleY(1);transform-origin:100px 73px}
+.app-bot .bot-dot{transform-box:fill-box;transform-origin:50% 50%}
+.app-bot .bot-q{transform:rotate(0deg)}
+.app-bot.bot-state-idle .bot-eyes-open,.app-bot.bot-state-idle .bot-mouth-smile{opacity:1}
+.app-bot.bot-state-greet .bot-eyes-open,.app-bot.bot-state-greet .bot-mouth-big{opacity:1}
+.app-bot.bot-state-think .bot-eyes-think,.app-bot.bot-state-think .bot-mouth-flat{opacity:1}
+.app-bot.bot-state-talk .bot-eyes-open,.app-bot.bot-state-talk .bot-mouth-smile{opacity:1}
+.app-bot.bot-state-point .bot-eyes-open,.app-bot.bot-state-point .bot-mouth-smile{opacity:1}
+.app-bot.bot-state-happy .bot-eyes-happy,.app-bot.bot-state-happy .bot-mouth-big{opacity:1}
+.app-bot.bot-state-confused .bot-eyes-confused,.app-bot.bot-state-confused .bot-mouth-confused{opacity:1}
+.app-bot.bot-state-alert .bot-eyes-alert,.app-bot.bot-state-alert .bot-mouth-alert{opacity:1}
+.app-bot.bot-state-success .bot-eyes-happy,.app-bot.bot-state-success .bot-mouth-big{opacity:1}
+.app-bot.bot-state-sleep .bot-eyes-sleep,.app-bot.bot-state-sleep .bot-mouth-sleep{opacity:1}
+.app-bot.bot-aim-0{--bot-aim: 0deg}
+.app-bot.bot-aim-1{--bot-aim: 22.5deg}
+.app-bot.bot-aim-2{--bot-aim: 45deg}
+.app-bot.bot-aim-3{--bot-aim: 67.5deg}
+.app-bot.bot-aim-4{--bot-aim: 90deg}
+.app-bot.bot-aim-5{--bot-aim: 112.5deg}
+.app-bot.bot-aim-6{--bot-aim: 135deg}
+.app-bot.bot-aim-7{--bot-aim: 157.5deg}
+.app-bot.bot-aim-8{--bot-aim: 180deg}
+.app-bot.bot-aim-9{--bot-aim: 202.5deg}
+.app-bot.bot-aim-10{--bot-aim: 225deg}
+.app-bot.bot-aim-11{--bot-aim: 247.5deg}
+.app-bot.bot-aim-12{--bot-aim: 270deg}
+.app-bot.bot-aim-13{--bot-aim: 292.5deg}
+.app-bot.bot-aim-14{--bot-aim: 315deg}
+.app-bot.bot-aim-15{--bot-aim: 337.5deg}
+.app-bot.bot-state-think .bot-arm-r{opacity:0}
+.app-bot.bot-state-think .bot-chin,.app-bot.bot-state-think .bot-dots{opacity:1}
+.app-bot.bot-state-think .bot-halo{opacity:.28}
+.app-bot.bot-state-think .bot-head-g{transform:rotate(-3deg)}
+.app-bot.bot-state-greet .bot-arm-r{opacity:0}
+.app-bot.bot-state-greet .bot-reach-r{opacity:1;transform:rotate(40deg)}
+.app-bot.bot-state-point .bot-reach-r{opacity:1}
+.app-bot.bot-state-point:is(.bot-aim-9,.bot-aim-10,.bot-aim-11,.bot-aim-12,.bot-aim-13,.bot-aim-14,.bot-aim-15) .bot-reach-r{opacity:0}
+.app-bot.bot-state-point:is(.bot-aim-9,.bot-aim-10,.bot-aim-11,.bot-aim-12,.bot-aim-13,.bot-aim-14,.bot-aim-15) .bot-reach-l{opacity:1;transform:rotate(var(--bot-aim))}
+.app-bot.bot-state-point:is(.bot-aim-9,.bot-aim-10,.bot-aim-11,.bot-aim-12,.bot-aim-13,.bot-aim-14,.bot-aim-15) .bot-arm-l{opacity:0}
+.app-bot.bot-state-point:is(.bot-aim-9,.bot-aim-10,.bot-aim-11,.bot-aim-12,.bot-aim-13,.bot-aim-14,.bot-aim-15) .bot-head-g{transform:rotate(-4deg)}
+.app-bot.bot-state-point:is(.bot-aim-1,.bot-aim-2,.bot-aim-3,.bot-aim-4,.bot-aim-5,.bot-aim-6,.bot-aim-7,.bot-aim-8) .bot-head-g{transform:rotate(4deg)}
+.app-bot.bot-state-point:not(:is(.bot-aim-9,.bot-aim-10,.bot-aim-11,.bot-aim-12,.bot-aim-13,.bot-aim-14,.bot-aim-15)) .bot-arm-r{opacity:0}
+.app-bot.bot-state-happy .bot-arm-l,.app-bot.bot-state-success .bot-arm-l{transform:rotate(32deg)}
+.app-bot.bot-state-happy .bot-arm-r,.app-bot.bot-state-success .bot-arm-r{transform:rotate(-32deg)}
+.app-bot.bot-state-success .bot-chest{fill:var(--app-bot-success)}
+.app-bot.bot-state-success .bot-chest-halo{opacity:.35}
+.app-bot.bot-state-alert .bot-antenna{fill:var(--app-bot-alert)}
+.app-bot.bot-state-alert .bot-halo{fill:var(--app-bot-alert);opacity:.28}
+.app-bot.bot-state-alert .bot-arm-l{transform:rotate(-9deg)}
+.app-bot.bot-state-alert .bot-arm-r{transform:rotate(9deg)}
+.app-bot.bot-state-confused .bot-q{opacity:1}
+.app-bot.bot-state-confused .bot-head-g{transform:rotate(-6deg)}
+.app-bot.bot-state-sleep .bot-zzz{opacity:1}
+.app-bot.bot-state-sleep .bot-head-g{transform:translateY(2px) rotate(7deg)}
+.app-bot.bot-state-sleep .bot-halo{opacity:0}
+.app-bot.bot-state-sleep .bot-antenna{fill:var(--app-bot-joint)}
+@keyframes bot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes bot-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+@keyframes bot-blink{0%,86%,100%{transform:scaleY(1)}93%{transform:scaleY(0.1)}}
+@keyframes bot-wave{0%,100%{transform:rotate(40deg)}50%{transform:rotate(75deg)}}
+@keyframes bot-dot{from{opacity:0;transform:scale(0.6)}30%,to{opacity:1;transform:scale(1)}}
+@keyframes bot-blinklight{0%,100%{opacity:.28}50%{opacity:.8}}
+@keyframes bot-pulse{0%,100%{opacity:.35}50%{opacity:.8}}
+@keyframes bot-shake{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes bot-wobble{0%,100%{transform:rotate(0deg)}50%{transform:rotate(8deg)}}
+@keyframes bot-zfloat{from{opacity:0;transform:translate(-4px, 6px)}40%,to{opacity:1;transform:translate(0, 0)}}
+@keyframes bot-t0{0%{opacity:1}10%{opacity:0}40%{opacity:1}50%{opacity:0}90%,100%{opacity:1}}
+@keyframes bot-t1{0%{opacity:0}10%{opacity:1}20%{opacity:0}30%{opacity:1}40%{opacity:0}60%{opacity:1}70%{opacity:0}80%{opacity:1}90%,100%{opacity:0}}
+@keyframes bot-t2{0%,10%{opacity:0}20%{opacity:1}30%{opacity:0}50%{opacity:1}60%{opacity:0}70%{opacity:1}80%,100%{opacity:0}}
+.app-bot{--bot-talk-count: 2}
+.app-bot.talk-s{--bot-talk-count: 1}
+.app-bot.talk-l{--bot-talk-count: 4}
+.app-bot .bot-eyes-open .bot-blink{animation:bot-blink 2s ease-in-out 2 .5s}
+.app-bot.bot-state-idle .bot-float{animation:bot-bob 1.6s ease-in-out 3}
+.app-bot.bot-state-greet .bot-reach-r{animation:bot-wave 1.2s ease-in-out 3}
+.app-bot.bot-state-think .bot-dot{animation:bot-dot 1.5s ease-in-out 3 both}
+.app-bot.bot-state-think .bot-dot-2{animation-delay:.2s}
+.app-bot.bot-state-think .bot-dot-3{animation-delay:.4s}
+.app-bot.bot-state-think .bot-halo{animation:bot-blinklight 1.5s ease-in-out 3}
+.app-bot.bot-state-happy .bot-float{animation:bot-hop 1.2s ease-in-out 2}
+.app-bot.bot-state-alert .bot-halo{animation:bot-blinklight .6s ease-in-out 3}
+.app-bot.bot-state-alert .bot-head-g{animation:bot-shake .5s ease-in-out 2}
+.app-bot.bot-state-success .bot-chest-halo{animation:bot-pulse 1.2s ease-in-out 2}
+.app-bot.bot-state-confused .bot-q{animation:bot-wobble 1.2s ease-in-out 3;transform-origin:169px 45px}
+.app-bot.bot-state-sleep .bot-z{animation:bot-zfloat 1.4s ease-out 3 both}
+.app-bot.bot-state-sleep .bot-z-2{animation-delay:.3s}
+.app-bot.bot-state-sleep .bot-z-3{animation-delay:.6s}
+.app-bot.bot-state-talk .bot-mouth-t0{opacity:1;animation:bot-t0 1.2s steps(1, end) var(--bot-talk-count)}
+.app-bot.bot-state-talk .bot-mouth-t1{animation:bot-t1 1.2s steps(1, end) var(--bot-talk-count)}
+.app-bot.bot-state-talk .bot-mouth-t2{animation:bot-t2 1.2s steps(1, end) var(--bot-talk-count)}
+@media(prefers-reduced-motion: reduce){.app-bot,.app-bot *{animation:none !important;transition:none !important}.app-bot.bot-state-talk .bot-mouth-t0{opacity:0}.app-bot.bot-state-talk .bot-mouth-t1{opacity:1}}
+.app-bot.bot-restore,.app-bot.bot-restore *{animation:none !important;transition:none !important}
+.app-bot.bot-settle,.app-bot.bot-settle *{animation:none !important}
+.app-bot.bot-restore.bot-state-talk .bot-mouth-t0{opacity:0}
+.app-bot.bot-restore.bot-state-talk .bot-mouth-t1{opacity:1}
+:root[data-app-assistant-motion=off] .app-bot,:root[data-app-assistant-motion=off] .app-bot *{animation:none !important;transition:none !important}
+:root[data-app-assistant-motion=off] .app-bot.bot-state-talk .bot-mouth-t0{opacity:0}
+:root[data-app-assistant-motion=off] .app-bot.bot-state-talk .bot-mouth-t1{opacity:1}
+[data-bs-theme=dark]{--app-bubble-line: var(--app-bot-band)}
+.app-assistant-unit assistant-bot{flex:0 0 auto}
+.app-assistant-unit-bottom{flex-direction:column-reverse}
+.app-bubble-info{--app-bubble-tone: var(--app-bot-antenna)}
+.app-bubble-success{--app-bubble-tone: var(--app-bot-success)}
+.app-bubble-warning{--app-bubble-tone: var(--app-bot-chest)}
+.app-bubble-danger{--app-bubble-tone: var(--app-bot-alert)}
+.app-bubble-tail-top::after,.app-bubble-tail-bottom::after,.app-bubble-tail-start::after,.app-bubble-tail-end::after{content:"";position:absolute;width:14px;height:14px;background:var(--bs-body-bg);border:0 solid var(--app-bubble-line);transform:rotate(45deg)}
+.app-bubble-tail-bottom{--app-bubble-origin: var(--app-unit-center, 4rem) 100%}
+.app-bubble-tail-bottom::after{inset-block-end:calc(-7px - var(--app-bubble-bw));inset-inline-start:calc(var(--app-unit-center, 4rem) - 7px - var(--app-bubble-bw));border-width:0 var(--app-bubble-bw) var(--app-bubble-bw) 0}
+.app-assistant-dot{position:absolute;inset-block-start:-0.25rem;inset-inline-end:-0.25rem;min-width:1rem;height:1rem;padding:0 .25rem;border-radius:.5rem;background:var(--app-bot-chest);color:var(--app-bot-shadow);border:2px solid var(--bs-body-bg);font-size:.625rem;font-weight:700;line-height:.75rem;text-align:center}
+
+html, body { margin: 0; background: #0b1b36; }
+#stage { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+  background: radial-gradient(circle at 20% 15%, #2c5282 0%, #17315c 45%, #0e2244 100%); }
+#halftone { position: absolute; inset: 0; opacity: .16;
+  background-image: radial-gradient(#fff 1.6px, transparent 2px); background-size: 14px 14px;
+  -webkit-mask-image: linear-gradient(115deg, #000 0%, transparent 55%); mask-image: linear-gradient(115deg, #000 0%, transparent 55%); }
+#shake { position: absolute; inset: 0; }
+.panel { position: absolute; }
+.edge { position: absolute; inset: 0; overflow: visible; } .edge svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.inner { position: absolute; inset: 6px; border-radius: 3px; overflow: hidden; }
+#term { left: 40px; top: 46px; width: 800px; height: 476px; transform: rotate(-.7deg); --bg: #0d1424; }
+#termbar { height: 40px; background: #1d2a44; color: #9fb3d6; font: 600 19px "DejaVu Sans Mono", monospace; line-height: 40px; padding-left: 16px; }
+#termbar b { color: #f6b91d; }
+#lines { position: absolute; left: 20px; top: 52px; right: 20px; font: 600 23px/33px "DejaVu Sans Mono", monospace; color: #e8eefc; white-space: pre; }
+.k { color: #7f93b8; } .v { color: #f6b91d; } .g { color: #68d391; } .r { color: #fc8181; }
+#ghost { position: absolute; left: 22px; right: 22px; top: 222px; height: 196px; padding: 14px 18px; border: 4px dashed #fc8181; border-radius: 10px; background: #1a1424;
+  transform-origin: 50% 0; opacity: 0; }
+#ghost small { display: block; color: #b7c3dd; font: 700 20px "Liberation Sans", sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+#ghostcode { margin-top: 12px; font: 700 31px "DejaVu Sans Mono", monospace; color: #e8eefc; white-space: pre; }
+#ghostcode u { text-decoration: underline wavy #fc8181 3px; text-underline-offset: 7px; color: #fc8181; }
+.chip { display: inline-block; margin: 22px 14px 0 0; padding: 7px 16px; border-radius: 999px; font: 800 24px "Liberation Sans", sans-serif; border: 4px solid #07142b; opacity: 0; transform-origin: 0 50%; }
+.chip.red { background: #fc8181; color: #3b0d0d; } .chip.green { background: #68d391; color: #0b2a17; }
+#refuse { position: absolute; left: 22px; right: 22px; top: 222px; height: 196px; padding: 10px 18px; border: 5px solid #fc8181; border-radius: 10px; background: #2a1218; opacity: 0;
+  font: 600 21px/29px "DejaVu Sans Mono", monospace; color: #ffe3e3; white-space: pre; }
+#refuse .head { color: #fc8181; font-weight: 800; font-size: 24px; }
+#botpanel { left: 880px; top: 46px; width: 360px; height: 476px; transform: rotate(.9deg); --bg: #f6b91d; }
+#botpanel .inner { background: radial-gradient(#e0a30f 2.2px, transparent 2.8px) 0 0 / 17px 17px, #f6b91d; }
+#robotwrap { position: absolute; left: 10px; top: 96px; width: 340px; height: 340px; }
+#robotwrap .app-bot { width: 340px; height: 340px; }
+#caption { position: absolute; left: 60px; top: 566px; width: 1160px; height: 112px; transform: rotate(-.4deg); opacity: 0; }
+#captext { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 28px;
+  font: 800 37px/42px "Liberation Sans", sans-serif; color: #12284a; }
+#sfx { position: absolute; left: 760px; top: 120px; font: italic 900 78px "Liberation Sans", sans-serif; color: #f6b91d; -webkit-text-stroke: 7px #07142b; paint-order: stroke fill;
+  opacity: 0; transform-origin: 50% 50%; text-shadow: 6px 6px 0 #07142b; letter-spacing: 1px; z-index: 5; }
+#stop { position: absolute; left: 690px; top: 96px; width: 152px; height: 152px; opacity: 0; z-index: 6; transform-origin: 50% 50%; }
+#stop .oct { position: absolute; inset: 0; background: #07142b; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+#stop .oct2 { position: absolute; inset: 7px; background: #e53e3e; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+#stop .oct3 { position: absolute; inset: 15px; border: 4px solid #fff; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+#stop span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 40px "Liberation Sans", sans-serif; color: #fff; letter-spacing: 2px; }
+#endcard { position: absolute; inset: 0; opacity: 0; z-index: 20; background: radial-gradient(circle at 50% 30%, #2c5282 0%, #12284a 70%); text-align: center; }
+#endcard svg.icon { position: absolute; left: 560px; top: 70px; width: 160px; height: 160px; }
+#cmd { position: absolute; left: 0; right: 0; top: 270px; font: 800 66px "DejaVu Sans Mono", monospace; color: #f6b91d; }
+#fine { position: absolute; left: 0; right: 0; top: 400px; font: 600 29px/42px "Liberation Sans", sans-serif; color: #d6e2fb; }
+#fine b { color: #fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="halftone"></div>
+  <div id="shake">
+    <div class="panel" id="term"><div class="edge" data-fill="#0d1424"></div><div class="inner">
+      <div id="termbar"><b>agent</b> &middot; fachwerk-mcp</div>
+      <div id="lines"></div>
+      <div id="ghost"><small>would have been written:</small><div id="ghostcode">detect_deployment(os.environ)<u>()</u></div>
+        <span class="chip red" id="chip1">ty: not-callable &times;2</span><span class="chip green" id="chip2">tests: passed &#10003;</span></div>
+      <div id="refuse"></div>
+    </div></div>
+    <div class="panel" id="botpanel"><div class="edge" data-fill="#f6b91d"></div><div class="inner"><div id="robotwrap"><svg class="app-bot app-bot-mittel bot-state-idle talk-m bot-aim-4" viewBox="0 0 200 200" width="200" height="200" focusable="false" aria-hidden="true"><ellipse class="bot-shadow" cx="100" cy="188" rx="40" ry="5.5"/>
+<g class="bot-float">
+<ellipse class="bot-floorlight" cx="100" cy="177" rx="27" ry="4.5"/>
+<g class="bot-arm bot-arm-l"><path class="bot-arm-edge" d="M66 140L53 160"/><path class="bot-arm-fill" d="M66 140L53 160"/><ellipse class="bot-hand" cx="53" cy="162" rx="8" ry="7.5"/><path class="bot-crease" d="M49 165q4 3 8 0"/></g>
+<g class="bot-arm bot-arm-r"><path class="bot-arm-edge" d="M134 140L147 160"/><path class="bot-arm-fill" d="M134 140L147 160"/><ellipse class="bot-hand" cx="147" cy="162" rx="8" ry="7.5"/><path class="bot-crease" d="M143 165q4 3 8 0"/></g>
+<g class="bot-reach bot-reach-l"><path class="bot-arm-edge" d="M66 140L66 106"/><path class="bot-arm-fill" d="M66 140L66 106"/><rect class="bot-finger" x="62.8" y="87" width="6.4" height="16" rx="3.2"/><ellipse class="bot-hand" cx="66" cy="104" rx="8" ry="7.5"/></g>
+<g class="bot-reach bot-reach-r"><path class="bot-arm-edge" d="M134 140L134 106"/><path class="bot-arm-fill" d="M134 140L134 106"/><rect class="bot-finger" x="130.8" y="87" width="6.4" height="16" rx="3.2"/><ellipse class="bot-hand" cx="134" cy="104" rx="8" ry="7.5"/></g>
+<path class="bot-body" d="M72 128h56q9 0 8 11l-5 24q-2 9-11 9H80q-9 0-11-9l-5-24q-1-11 8-11z"/>
+<path class="bot-body-shade" d="M116.9 128H128q9 0 8 11l-5 24q-2 9-11 9H92.2z"/>
+<path class="bot-o" d="M72 128h56q9 0 8 11l-5 24q-2 9-11 9H80q-9 0-11-9l-5-24q-1-11 8-11z"/>
+<circle class="bot-joint bot-o2" cx="62" cy="140" r="6"/><circle class="bot-joint bot-o2" cx="138" cy="140" r="6"/>
+<rect class="bot-joint bot-o" x="87" y="118" width="26" height="12" rx="4"/>
+<circle class="bot-chest-halo" cx="100" cy="148" r="15"/>
+<circle class="bot-ring bot-o2" cx="100" cy="148" r="10.5"/><circle class="bot-chest bot-o2" cx="100" cy="148" r="6"/>
+<g class="bot-head-g">
+<path class="bot-stalk" d="M100 36V23"/><circle class="bot-halo" cx="100" cy="17" r="12"/><circle class="bot-antenna bot-o" cx="100" cy="17" r="6.5"/>
+<rect class="bot-pad bot-o" x="31" y="62" width="14" height="30" rx="7"/><rect class="bot-pad bot-o" x="155" y="62" width="14" height="30" rx="7"/>
+<circle class="bot-padin" cx="38" cy="77" r="3"/><circle class="bot-padin" cx="162" cy="77" r="3"/>
+<rect class="bot-head" x="41" y="36" width="118" height="84" rx="30"/>
+<path class="bot-head-shade" d="M150 52H155.5A30 30 0 0 1 159 66V90A30 30 0 0 1 129 120H95.2z"/>
+<path class="bot-band" d="M46.3 49A30 30 0 0 1 71 36H129A30 30 0 0 1 153.7 49z"/>
+<rect class="bot-slit" x="90" y="39.5" width="20" height="4" rx="2"/>
+<path class="bot-seam" d="M52 113.5H148"/>
+<rect class="bot-o" x="41" y="36" width="118" height="84" rx="30"/>
+<rect class="bot-visor" x="53" y="49" width="94" height="58" rx="21"/>
+<path class="bot-glint" d="M92 49H112L88 107H72z"/><path class="bot-glint" d="M120 49H126L102 107H96z"/>
+<g class="bot-eyes bot-eyes-open"><g class="bot-blink"><rect class="bot-eye" x="73" y="62" width="13" height="22" rx="6.5"/><rect class="bot-eye" x="114" y="62" width="13" height="22" rx="6.5"/><circle class="bot-spark" cx="77.5" cy="68.6" r="2.3"/><circle class="bot-spark" cx="118.5" cy="68.6" r="2.3"/></g></g>
+<g class="bot-eyes bot-eyes-happy"><path class="bot-eye-line bot-eye-line-w" d="M71 78q8.5-14 17 0M112 78q8.5-14 17 0"/></g>
+<g class="bot-eyes bot-eyes-think"><rect class="bot-eye" x="80" y="58" width="12" height="18" rx="6"/><rect class="bot-eye" x="118" y="58" width="12" height="18" rx="6"/><path class="bot-eye-line" d="M116 52q7-4 15-1"/></g>
+<g class="bot-eyes bot-eyes-alert"><rect class="bot-eye" x="73" y="68" width="13" height="18" rx="6.5"/><rect class="bot-eye" x="114" y="68" width="13" height="18" rx="6.5"/><path class="bot-eye-line" d="M71 65l16-5M129 65l-16-5"/></g>
+<g class="bot-eyes bot-eyes-confused"><rect class="bot-eye" x="73" y="67" width="13" height="18" rx="6.5"/><rect class="bot-eye" x="113" y="59" width="15" height="26" rx="7.5"/><path class="bot-eye-line" d="M71 60q8-4 17-1M112 51q8-5 17-1"/></g>
+<g class="bot-eyes bot-eyes-sleep"><path class="bot-eye-line bot-eye-line-w" d="M71 74q8.5 7 17 0M112 74q8.5 7 17 0"/></g>
+<path class="bot-mouth bot-mouth-smile bot-mouth-t0" d="M91 94q9 5 18 0"/>
+<ellipse class="bot-mouth-fill bot-mouth-small bot-mouth-t1" cx="100" cy="95" rx="5.5" ry="3.8"/>
+<rect class="bot-mouth-fill bot-mouth-wide bot-mouth-t2" x="90" y="90" width="20" height="10" rx="5"/>
+<path class="bot-mouth bot-mouth-big" d="M87 90q13 12 26 0"/>
+<path class="bot-mouth bot-mouth-flat" d="M98 93h14"/>
+<path class="bot-mouth bot-mouth-alert" d="M91 95h18"/>
+<path class="bot-mouth bot-mouth-confused" d="M90 96q5-5 10 0t10 0"/>
+<path class="bot-mouth bot-mouth-sleep" d="M96 95h8"/>
+</g>
+<g class="bot-chin"><path class="bot-arm-edge" d="M136 142L149 139L137 129"/><path class="bot-arm-fill" d="M136 142L149 139L137 129"/><ellipse class="bot-hand" cx="131" cy="123" rx="8.5" ry="7.5"/><path class="bot-crease" d="M126 126q5 3 10 0"/></g>
+<g class="bot-dots"><circle class="bot-dot bot-dot-1" cx="162" cy="42" r="3"/><circle class="bot-dot bot-dot-2" cx="173" cy="34" r="4"/><circle class="bot-dot bot-dot-3" cx="186" cy="24" r="5"/></g>
+<g class="bot-q"><path class="bot-q-line" d="M160 36q0-10 10-10t9 8q0 6-7 9q-3 2-3 6"/><circle class="bot-q-dot" cx="169" cy="58" r="2.6"/></g>
+<g class="bot-zzz"><path class="bot-z bot-z-1" d="M160 56h8l-8 9h8"/><path class="bot-z bot-z-2" d="M171 42h10l-10 11h10"/><path class="bot-z bot-z-3" d="M184 24h12l-12 13h12"/></g>
+</g></svg></div></div></div>
+    <div class="panel" id="caption"><div class="edge" data-fill="#ffe9a6" data-stroke="#07142b" data-shadow="9"></div><div id="captext"></div></div>
+    <div id="sfx">KA-CHUNK!</div>
+    <div id="stop"><div class="oct"></div><div class="oct2"></div><div class="oct3"></div><span>STOP</span></div>
+  </div>
+  <div id="endcard">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" class="icon" width="96" height="96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C5282"/>
+      <stop offset="1" stop-color="#12284A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="96" height="96" rx="20" fill="url(#bg)"/>
+
+  <!-- Half-timbered gable: roof, wall, rail, posts and braces -->
+  <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M12 46 L48 15 L84 46"/>
+    <path d="M22 46 V82 H74 V46"/>
+    <path d="M48 15 V82"/>
+    <path d="M22 82 L48 64 L74 82"/>
+    <path d="M22 46 L48 64 L74 46"/>
+  </g>
+
+  <!-- Tool nodes on the joints -->
+  <g fill="#F6B91D" stroke="#12284A" stroke-width="2.5">
+    <circle cx="48" cy="15" r="6"/>
+    <circle cx="22" cy="46" r="5"/>
+    <circle cx="74" cy="46" r="5"/>
+    <circle cx="48" cy="64" r="6"/>
+  </g>
+</svg>
+
+    <div id="cmd">uvx fachwerk-mcp init</div>
+    <div id="fine"><b>A real agent mistake</b> (Claude Sonnet, measurement run on ssh-mitm).<br>The gate missed it then. It refuses it now.</div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOutBack = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const BOT = document.querySelector("#robotwrap svg");
+let botKey = "";
+function setBot(state, aim) {
+  const key = state + aim;
+  if (key === botKey) return;
+  botKey = key;
+  BOT.setAttribute("class", `app-bot app-bot-mittel bot-state-${state} talk-m bot-aim-${aim}`);
+}
+function botAt(t) {
+  if (t < 2.3) return ["think", 12];
+  if (t < 3.2) return ["point", 12];
+  if (t < 5.45) return ["confused", 12];
+  if (t < 8.15) return ["alert", 12];
+  return ["happy", 12];
+}
+
+const CAPTIONS = [
+  [0.2, 4.19, "A real agent mistake: a regex left old parentheses behind."],
+  [4.25, 5.42, "The tests still passed."],
+  [5.5, 8.15, "Now the gate refuses it before anything is written."],
+  [8.2, 8.95, "With escaped parentheses it goes through."],
+];
+
+const CALL = [
+  [0.25, 50, '<span class="g">&#9679;</span> code_replace_in_files'],
+  [0.70, 44, '  <span class="k">old</span>    <span class="v">detect_deployment()</span>'],
+  [1.25, 44, '  <span class="k">new</span>    <span class="v">detect_deployment(os.environ)</span>'],
+  [1.80, 44, '  <span class="k">regex</span>  <span class="v">true</span>'],
+];
+const CALL_FIXED_PATTERN = '  <span class="k">old</span>    <span class="g">detect_deployment\\(\\)</span>';
+
+function typed(html, n) {
+  // reveal n visible characters of an html string (tags are kept whole)
+  let out = "", seen = 0, i = 0;
+  while (i < html.length && seen < n) {
+    if (html[i] === "<") { const j = html.indexOf(">", i); out += html.slice(i, j + 1); i = j + 1; continue; }
+    if (html[i] === "&") { const j = html.indexOf(";", i); out += html.slice(i, j + 1); i = j + 1; seen += 1; continue; }
+    out += html[i]; i += 1; seen += 1;
+  }
+  const open = (out.match(/<span/g) || []).length - (out.match(/<\/span>/g) || []).length;
+  return out + "</span>".repeat(Math.max(0, open));
+}
+
+const REFUSE = [
+  '<span class="head">&#10006; Nothing was written</span>',
+  "The pattern contains an empty group `()`, which",
+  "matches nothing: the parentheses of a call are not",
+  "matched, the text before them is. Write literal",
+  "parentheses as `\\(\\)`. Nothing was written.",
+];
+
+function driveAnimations(t) {
+  // every css animation or transition is paused and set to the time since it first appeared
+  document.getAnimations().forEach((a) => {
+    if (a.__t0 === undefined) a.__t0 = t;
+    a.pause();
+    a.currentTime = Math.max(0, (t - a.__t0) * 1000);
+  });
+}
+
+function render(t) {
+  // robot
+  const [st, aim] = botAt(t);
+  setBot(st, aim);
+  driveAnimations(t);
+
+  // screen shake after the stop sign hits
+  const shake = $("shake");
+  const dt = t - 5.45;
+  if (dt > 0 && dt < 0.4) {
+    const a = (1 - dt / 0.4) * 9;
+    shake.style.transform = `translate(${Math.sin(dt * 90) * a}px, ${Math.cos(dt * 77) * a}px)`;
+  } else shake.style.transform = "none";
+
+  // terminal lines
+  let html = "";
+  if (t < 8.15) {
+    CALL.forEach(([t0, cps, line]) => {
+      const n = Math.floor(clamp((t - t0) * cps, 0, 999));
+      if (t >= t0) html += typed(line, n) + "\n";
+    });
+    if (t >= 2.4 && t < 5.45 && Math.floor(t * 3) % 2 === 0) html += '<span class="k">&#9608;</span>';
+  } else {
+    html += CALL[0][2] + "\n" + CALL_FIXED_PATTERN + "\n" + CALL[2][2] + "\n" + CALL[3][2] + "\n";
+    if (t >= 8.4) html += '\n<span class="g">&#10003; applied</span>';
+  }
+  $("lines").innerHTML = html;
+
+  // ghost (what would have been written)
+  const g = $("ghost");
+  const gin = clamp((t - 3.2) / 0.25);
+  const gout = clamp((t - 5.5) / 0.1);
+  g.style.opacity = String(gin * (1 - gout));
+  g.style.transform = `scale(${0.85 + 0.15 * easeOutBack(gin)})`;
+  const c1 = clamp((t - 3.55) / 0.2), c2 = clamp((t - 4.35) / 0.2);
+  $("chip1").style.opacity = String(c1); $("chip1").style.transform = `scale(${easeOutBack(c1)})`;
+  $("chip2").style.opacity = String(c2); $("chip2").style.transform = `scale(${easeOutBack(c2)})`;
+
+  // refusal text
+  const r = $("refuse");
+  const rin = clamp((t - 5.55) / 0.12);
+  r.style.opacity = String(rin * (1 - clamp((t - 8.15) / 0.12)));
+  const shown = Math.min(REFUSE.length, Math.max(0, Math.floor((t - 5.6) / 0.42) + 1));
+  r.innerHTML = REFUSE.slice(0, shown).join("\n");
+
+  // stop sign
+  const sg = $("stop");
+  const s = clamp((t - 5.45) / 0.17);
+  const sOut = clamp((t - 8.15) / 0.15);
+  sg.style.opacity = String(t >= 5.45 ? 1 - sOut : 0);
+  sg.style.transform = `scale(${2.4 - 1.4 * easeOutBack(s)}) rotate(${-9 * s}deg)`;
+
+  // sfx
+  const k = clamp((t - 2.3) / 0.16), kOut = clamp((t - 3.0) / 0.2);
+  $("sfx").style.opacity = String(t >= 2.3 ? 1 - kOut : 0);
+  $("sfx").style.transform = `rotate(-9deg) scale(${0.4 + 0.6 * easeOutBack(k)})`;
+
+  // caption
+  const cap = CAPTIONS.find(([a, b]) => t >= a && t <= b);
+  const capEl = $("caption");
+  if (cap) { $("captext").textContent = cap[2]; const p = clamp((t - cap[0]) / 0.12); capEl.style.opacity = String(p); capEl.style.transform = `rotate(-.4deg) translateY(${(1 - p) * 16}px)`; }
+  else capEl.style.opacity = "0";
+
+  // end card
+  $("endcard").style.opacity = String(clamp((t - 8.95) / 0.25));
+}
+
+// hand drawn frames: a closed path along the rectangle with small seeded jitter, drawn once
+function sketchEdges() {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  document.querySelectorAll(".edge").forEach((el) => {
+    const w = el.parentElement.offsetWidth, h = el.parentElement.offsetHeight, j = 2.6, step = 70;
+    const pts = [];
+    const side = (x0, y0, x1, y1, nx, ny) => {
+      const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / step));
+      for (let i = 0; i < n; i++) {
+        const f = i / n, o = (rnd() - 0.5) * 2 * j;
+        pts.push([x0 + (x1 - x0) * f + nx * o, y0 + (y1 - y0) * f + ny * o]);
+      }
+    };
+    side(3, 3, w - 3, 3, 0, 1); side(w - 3, 3, w - 3, h - 3, 1, 0); side(w - 3, h - 3, 3, h - 3, 0, 1); side(3, h - 3, 3, 3, 1, 0);
+    const d = "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+    const off = Number(el.dataset.shadow || 11);
+    el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" transform="translate(${off} ${off})" fill="#07142b" stroke="#07142b" stroke-width="6" stroke-linejoin="round"/>` +
+      `<path d="${d}" fill="${el.dataset.fill || "#0d1424"}" stroke="${el.dataset.stroke || "#fff"}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+  });
+}
+sketchEdges();
+render(0);
+</script>
+</body>
+</html>

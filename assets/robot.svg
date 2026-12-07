@@ -1,0 +1,46 @@
+<svg class="app-bot app-bot-mittel bot-state-idle talk-m bot-aim-4" viewBox="0 0 200 200" width="200" height="200" focusable="false" aria-hidden="true"><ellipse class="bot-shadow" cx="100" cy="188" rx="40" ry="5.5"/>
+<g class="bot-float">
+<ellipse class="bot-floorlight" cx="100" cy="177" rx="27" ry="4.5"/>
+<g class="bot-arm bot-arm-l"><path class="bot-arm-edge" d="M66 140L53 160"/><path class="bot-arm-fill" d="M66 140L53 160"/><ellipse class="bot-hand" cx="53" cy="162" rx="8" ry="7.5"/><path class="bot-crease" d="M49 165q4 3 8 0"/></g>
+<g class="bot-arm bot-arm-r"><path class="bot-arm-edge" d="M134 140L147 160"/><path class="bot-arm-fill" d="M134 140L147 160"/><ellipse class="bot-hand" cx="147" cy="162" rx="8" ry="7.5"/><path class="bot-crease" d="M143 165q4 3 8 0"/></g>
+<g class="bot-reach bot-reach-l"><path class="bot-arm-edge" d="M66 140L66 106"/><path class="bot-arm-fill" d="M66 140L66 106"/><rect class="bot-finger" x="62.8" y="87" width="6.4" height="16" rx="3.2"/><ellipse class="bot-hand" cx="66" cy="104" rx="8" ry="7.5"/></g>
+<g class="bot-reach bot-reach-r"><path class="bot-arm-edge" d="M134 140L134 106"/><path class="bot-arm-fill" d="M134 140L134 106"/><rect class="bot-finger" x="130.8" y="87" width="6.4" height="16" rx="3.2"/><ellipse class="bot-hand" cx="134" cy="104" rx="8" ry="7.5"/></g>
+<path class="bot-body" d="M72 128h56q9 0 8 11l-5 24q-2 9-11 9H80q-9 0-11-9l-5-24q-1-11 8-11z"/>
+<path class="bot-body-shade" d="M116.9 128H128q9 0 8 11l-5 24q-2 9-11 9H92.2z"/>
+<path class="bot-o" d="M72 128h56q9 0 8 11l-5 24q-2 9-11 9H80q-9 0-11-9l-5-24q-1-11 8-11z"/>
+<circle class="bot-joint bot-o2" cx="62" cy="140" r="6"/><circle class="bot-joint bot-o2" cx="138" cy="140" r="6"/>
+<rect class="bot-joint bot-o" x="87" y="118" width="26" height="12" rx="4"/>
+<circle class="bot-chest-halo" cx="100" cy="148" r="15"/>
+<circle class="bot-ring bot-o2" cx="100" cy="148" r="10.5"/><circle class="bot-chest bot-o2" cx="100" cy="148" r="6"/>
+<g class="bot-head-g">
+<path class="bot-stalk" d="M100 36V23"/><circle class="bot-halo" cx="100" cy="17" r="12"/><circle class="bot-antenna bot-o" cx="100" cy="17" r="6.5"/>
+<rect class="bot-pad bot-o" x="31" y="62" width="14" height="30" rx="7"/><rect class="bot-pad bot-o" x="155" y="62" width="14" height="30" rx="7"/>
+<circle class="bot-padin" cx="38" cy="77" r="3"/><circle class="bot-padin" cx="162" cy="77" r="3"/>
+<rect class="bot-head" x="41" y="36" width="118" height="84" rx="30"/>
+<path class="bot-head-shade" d="M150 52H155.5A30 30 0 0 1 159 66V90A30 30 0 0 1 129 120H95.2z"/>
+<path class="bot-band" d="M46.3 49A30 30 0 0 1 71 36H129A30 30 0 0 1 153.7 49z"/>
+<rect class="bot-slit" x="90" y="39.5" width="20" height="4" rx="2"/>
+<path class="bot-seam" d="M52 113.5H148"/>
+<rect class="bot-o" x="41" y="36" width="118" height="84" rx="30"/>
+<rect class="bot-visor" x="53" y="49" width="94" height="58" rx="21"/>
+<path class="bot-glint" d="M92 49H112L88 107H72z"/><path class="bot-glint" d="M120 49H126L102 107H96z"/>
+<g class="bot-eyes bot-eyes-open"><g class="bot-blink"><rect class="bot-eye" x="73" y="62" width="13" height="22" rx="6.5"/><rect class="bot-eye" x="114" y="62" width="13" height="22" rx="6.5"/><circle class="bot-spark" cx="77.5" cy="68.6" r="2.3"/><circle class="bot-spark" cx="118.5" cy="68.6" r="2.3"/></g></g>
+<g class="bot-eyes bot-eyes-happy"><path class="bot-eye-line bot-eye-line-w" d="M71 78q8.5-14 17 0M112 78q8.5-14 17 0"/></g>
+<g class="bot-eyes bot-eyes-think"><rect class="bot-eye" x="80" y="58" width="12" height="18" rx="6"/><rect class="bot-eye" x="118" y="58" width="12" height="18" rx="6"/><path class="bot-eye-line" d="M116 52q7-4 15-1"/></g>
+<g class="bot-eyes bot-eyes-alert"><rect class="bot-eye" x="73" y="68" width="13" height="18" rx="6.5"/><rect class="bot-eye" x="114" y="68" width="13" height="18" rx="6.5"/><path class="bot-eye-line" d="M71 65l16-5M129 65l-16-5"/></g>
+<g class="bot-eyes bot-eyes-confused"><rect class="bot-eye" x="73" y="67" width="13" height="18" rx="6.5"/><rect class="bot-eye" x="113" y="59" width="15" height="26" rx="7.5"/><path class="bot-eye-line" d="M71 60q8-4 17-1M112 51q8-5 17-1"/></g>
+<g class="bot-eyes bot-eyes-sleep"><path class="bot-eye-line bot-eye-line-w" d="M71 74q8.5 7 17 0M112 74q8.5 7 17 0"/></g>
+<path class="bot-mouth bot-mouth-smile bot-mouth-t0" d="M91 94q9 5 18 0"/>
+<ellipse class="bot-mouth-fill bot-mouth-small bot-mouth-t1" cx="100" cy="95" rx="5.5" ry="3.8"/>
+<rect class="bot-mouth-fill bot-mouth-wide bot-mouth-t2" x="90" y="90" width="20" height="10" rx="5"/>
+<path class="bot-mouth bot-mouth-big" d="M87 90q13 12 26 0"/>
+<path class="bot-mouth bot-mouth-flat" d="M98 93h14"/>
+<path class="bot-mouth bot-mouth-alert" d="M91 95h18"/>
+<path class="bot-mouth bot-mouth-confused" d="M90 96q5-5 10 0t10 0"/>
+<path class="bot-mouth bot-mouth-sleep" d="M96 95h8"/>
+</g>
+<g class="bot-chin"><path class="bot-arm-edge" d="M136 142L149 139L137 129"/><path class="bot-arm-fill" d="M136 142L149 139L137 129"/><ellipse class="bot-hand" cx="131" cy="123" rx="8.5" ry="7.5"/><path class="bot-crease" d="M126 126q5 3 10 0"/></g>
+<g class="bot-dots"><circle class="bot-dot bot-dot-1" cx="162" cy="42" r="3"/><circle class="bot-dot bot-dot-2" cx="173" cy="34" r="4"/><circle class="bot-dot bot-dot-3" cx="186" cy="24" r="5"/></g>
+<g class="bot-q"><path class="bot-q-line" d="M160 36q0-10 10-10t9 8q0 6-7 9q-3 2-3 6"/><circle class="bot-q-dot" cx="169" cy="58" r="2.6"/></g>
+<g class="bot-zzz"><path class="bot-z bot-z-1" d="M160 56h8l-8 9h8"/><path class="bot-z bot-z-2" d="M171 42h10l-10 11h10"/><path class="bot-z bot-z-3" d="M184 24h12l-12 13h12"/></g>
+</g></svg>
